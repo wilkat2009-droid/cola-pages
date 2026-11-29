@@ -5113,8 +5113,8 @@ const freshState = () => ({
   sentence:{ q:0, picked:[], score:0, wrong:false },
   wheel:{ rotation:0 },
   board:{ score:0 },
-  tile:{ selected:[], score:0 },
-  match3:{ selected:[], score:0 },
+  tile:{ selected:[], cleared:[], score:0 },
+  match3:{ selected:[], cleared:[], score:0 },
   whack:{ target:0, score:0, timer:null },
   listen:{ q:0, score:0, wrong:null },
   classify:{ picked:null, placed:[], score:0 },
@@ -5128,7 +5128,25 @@ const pad2 = (n) => String(n).padStart(2, '0');
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const activeTemplate = () => templates.find(t => t.id === activeId);
 const toast = (message) => { const el = $('#zq-toast'); el.textContent = message; el.classList.add('show'); clearTimeout(window.toastTimer); window.toastTimer = setTimeout(() => el.classList.remove('show'), 1900); };
-const shuffleBy = (list, salt) => [...list].sort((a, b) => ((a.i * salt + 3) % 17) - ((b.i * salt + 3) % 17));
+/* 真隨機洗牌：每次重繪沿用同一局的順序（不會邊玩邊跳位），重設／換遊戲／按洗牌才重洗 */
+let shuffleEpoch = 0;
+const orderCache = new Map();
+const rndInt = (n) => Math.floor(Math.random() * n);
+function shuffleArr(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) { const j = rndInt(i + 1); const t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function stableShuffle(key, list, guard) {
+  const sig = `${activeId}|${key}|${shuffleEpoch}|${JSON.stringify(list)}`;
+  const hit = orderCache.get(sig);
+  if (hit && hit.length === list.length) return hit;
+  let arr = shuffleArr(list);
+  for (let t = 0; t < 80 && guard && !guard(arr); t++) arr = shuffleArr(list);
+  if (orderCache.size > 400) orderCache.clear();
+  orderCache.set(sig, arr);
+  return arr;
+}
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------------- 感覺層：音效、粒子、浮字、震動 ---------------- */
@@ -5249,7 +5267,7 @@ function renderNav() {
 }
 function selectTemplate(id) {
   clearStageTimers(); sfx.tick();
-  activeId = id; customTokens = null; combo = 0;
+  activeId = id; customTokens = null; combo = 0; shuffleEpoch++; orderCache.clear();
   renderNav(); renderHeader(); renderEditor(); renderStage();
 }
 function renderHeader() {
@@ -5307,42 +5325,64 @@ function updateHud() {
 }
 
 function renderMemory(t) {
-  const pairs = getPairs(); const deck = shuffleBy([...pairs.map((p, i) => ({ p, i })), ...pairs.map((p, i) => ({ p, i }))], 7);
+  const pairs = getPairs();
+  const deck = stableShuffle(`memory|${pairs.length}`, [...pairs.map((p, i) => ({ p, i })), ...pairs.map((p, i) => ({ p, i }))], (arr) => arr.every((c, i) => i === 0 || c.i !== arr[i - 1].i));
   return `<div class="match-game"><div class="game-topline"><div><div class="game-kicker">CLASSROOM PLAY / MEMORY</div><div class="game-title">對對碰</div><div class="game-subtitle">找到兩張相同的卡片</div></div><div class="score-box"><span>YOUR SCORE</span><strong id="stageScore">${state.memory.score}</strong></div></div><div class="memory-grid">${deck.map((card, i) => { const open = state.memory.matched.includes(card.i) || state.memory.selected.includes(i); return `<button class="memory-card ${open ? 'revealed' : ''} ${state.memory.matched.includes(card.i) ? 'matched' : ''}" data-card="${i}" data-pair="${card.i}">${open ? `<span class="card-word">${card.p[0]}</span><span class="card-pinyin">${card.p[1]}</span>` : ''}</button>` }).join('')}</div><div class="game-tip">翻開兩張牌 · <b>${state.memory.matched.length / 2}/${pairs.length}</b> 組已配對</div></div>`;
 }
-function renderConnect(t) { const pairs = getPairs(); const shuffled = [...pairs].reverse(); return `<div class="simple-game">${stageHeader(t, 'Connect')}<div class="connection-board"><div class="connect-col"><h4>漢字 / CHARACTER</h4>${pairs.map((p, i) => `<button class="connect-item ${state.connect.done.includes(i) ? 'done' : ''} ${state.connect.selected === i ? 'selected' : ''}" data-connect="han-${i}">${p[0]}</button>`).join('')}</div><div class="connect-col"><h4>拼音 / PINYIN</h4>${shuffled.map((p) => { const original = pairs.indexOf(p); return `<button class="connect-item ${state.connect.done.includes(original) ? 'done' : ''} ${state.connect.selected === original ? 'selected' : ''}" data-connect="pin-${original}">${p[1]}</button>` }).join('')}</div></div><div class="connection-status">${state.connect.done.length === pairs.length ? '全部配對成功！' : '先選漢字，再選拼音'} · <strong>${state.connect.done.length}/${pairs.length}</strong></div></div>`; }
+function renderConnect(t) {
+  const pairs = getPairs();
+  const left = stableShuffle(`connect-left|${pairs.length}`, pairs.map((p, i) => ({ p, i })));
+  const right = stableShuffle(`connect-right|${pairs.length}`, pairs.map((p, i) => ({ p, i })), (arr) =>
+    arr.every((o, j) => o.i !== left[j].i) &&
+    (arr.length <= 2 || arr.some((o, j) => o.i !== left[arr.length - 1 - j].i)));
+  const col = (list, kind) => list.map((o) => `<button class="connect-item ${state.connect.done.includes(o.i) ? 'done' : ''} ${state.connect.selected === o.i ? 'selected' : ''}" data-connect="${kind}-${o.i}">${kind === 'han' ? o.p[0] : o.p[1]}</button>`).join('');
+  return `<div class="simple-game">${stageHeader(t, 'Connect')}<div class="connection-board"><div class="connect-col"><h4>漢字 / CHARACTER</h4>${col(left, 'han')}</div><div class="connect-col"><h4>拼音 / PINYIN</h4>${col(right, 'pin')}</div></div><div class="connection-status">${state.connect.done.length === pairs.length ? '全部配對成功！' : '先選漢字，再選拼音'} · <strong>${state.connect.done.length}/${pairs.length}</strong> <button class="text-btn" id="reshuffle">↻ 重新洗牌</button></div></div>`;
+}
 function renderChain(t) {
   const pairs = getPairs(); const cur = state.chain.current % pairs.length; const head = pairs[cur][0]; const tail = head.slice(-1);
-  const options = shuffleBy(pairs.map((p, i) => ({ w: p[0], i })).filter(o => o.i !== cur), 5);
+  const options = stableShuffle(`chain|${cur}`, pairs.map((p, i) => ({ w: p[0], i })).filter(o => o.i !== cur), (arr) => arr[0].i !== cur);
   const chipList = options.map(o => ({ label: o.w, attr: `data-chain="${o.i}"`, cls: state.chain.wrong === o.i ? 'wrong' : '' }));
   return `<div class="simple-game" style="background:linear-gradient(135deg,#fdf7ec,#eef6f4)">${stageHeader(t, 'Word Chain')}<div class="big-word">${head}</div><div class="mini-note">下一個詞語要以 <b>「${tail}」</b> 開頭</div>${chips(chipList)}<div class="game-tip">目前接龍長度 · <b>${state.chain.score + 1}</b> 個詞</div></div>`;
 }
 function renderRadical(t) {
   const pairs = getPairs(); const cur = state.radical.q % pairs.length; const parts = pairs[cur][0];
-  const options = shuffleBy(pairs.map((p, i) => ({ w: p[1], i })), 9);
+  const options = stableShuffle(`radical|${cur}`, pairs.map((p, i) => ({ w: p[1], i })), (arr) => arr[0].i !== cur);
   const chipList = options.map(o => ({ label: `<span style="font-size:26px">${o.w}</span>`, attr: `data-radical="${o.w}"`, cls: state.radical.wrong === o.w ? 'wrong' : '' }));
   return `<div class="simple-game" style="background:linear-gradient(135deg,#f7f4fb,#eef6f4)">${stageHeader(t, 'Build A Character')}<div class="big-word">${parts}</div><div class="mini-note">把左右部件合起來，是哪一個字？</div>${chips(chipList)}<div class="game-tip">答對 <b>${state.radical.score}</b> 題 · 共 ${pairs.length} 題</div></div>`;
 }
 function renderSentence(t) {
   const pairs = getPairs(); const cur = state.sentence.q % pairs.length;
   const tokens = pairs[cur][0].split(/[／\/\s]+/).filter(Boolean);
-  const pool = shuffleBy(tokens.map((tk, i) => ({ tk, i })), 7);
+  const pool = stableShuffle(`sentence|${cur}`, tokens.map((tk, i) => ({ tk, i })), (arr) => arr.some((o, i) => o.tk !== tokens[i]));
   const slot = state.sentence.picked.map(i => `<span>${tokens[i]}</span>`).join('');
   const chipList = pool.map(o => ({ label: o.tk, attr: `data-sentence="${o.i}"`, cls: state.sentence.picked.includes(o.i) ? 'done' : '' }));
   return `<div class="simple-game" style="background:linear-gradient(135deg,#fdf8f2,#eef4fa)">${stageHeader(t, 'Order The Sentence')}<div class="slot-line ${state.sentence.wrong ? 'wrong' : ''}">${slot || '<span style="color:#c2c6bd;font-size:12px;font-weight:400">依序點下面的詞語</span>'}</div>${chips(chipList)}<div class="mini-note">提示 · ${pairs[cur][1]}</div><div class="game-tip">完成 <b>${state.sentence.score}</b>／${pairs.length} 句 <button class="text-btn" id="undoSentence">↺ 撤回一個</button></div></div>`;
 }
 function renderWheel(t) { const s = state.wheel; return `<div class="simple-game"><div class="simple-head"><div><div class="game-kicker">CLASSROOM PLAY / SPIN</div><h2>${t.name}</h2><p>${t.desc}</p></div><div class="large-score">6<small style="display:block;color:#a2aaa1;font:10px 'DM Mono';text-align:right">SLICES</small></div></div><div class="spinner-wrap"><div class="zq-pointer">▼</div><div class="wheel" id="wheel" style="transform:rotate(${s.rotation}deg)"></div><button class="spin-btn" id="spinBtn">轉動轉盤</button><div class="spin-result" id="spinResult">準備好接受挑戰了嗎？</div></div></div>`; }
 function renderBoard(t) { const cells = ['起點', '朗讀', '前進', '挑戰', '休息', '獎勵', '終點', '認字', '拼音', '造句', '加分', '快問', '朗讀', '拼圖', '挑戰', '休息', '獎勵', '造句', '認字', '前進']; return `<div class="board-game">${stageHeader(t, 'Board')}<div class="board">${cells.map((c, i) => `<div class="board-cell ${i === 0 || i === 6 || i === 13 || i === 19 ? 'corner' : ''}">${c}${i === 2 ? '<span class="board-piece">1</span>' : ''}</div>`).join('')}<div class="board-center"><div><strong>大富翁</strong><span>中文任務棋盤</span></div></div></div><div class="board-controls"><button class="spin-btn" id="rollBtn">擲骰子</button><span id="rollResult">準備出發 · 擲出骰子開始</span></div></div>`; }
-function renderTile(t) { const pairs = getPairs(); const vals = [...pairs.map(p => p[0]), ...pairs.map(p => p[1])].slice(0, 15); return `<div class="quick-game">${stageHeader(t, 'Tile Match')}<div class="tile-grid">${vals.map((v, i) => `<button class="zq-tile ${state.tile.selected.includes(i) ? 'selected' : ''}" data-tile="${i}">${v}</button>`).join('')}</div><div class="game-tip">點選兩個相關的詞語來消除</div></div>`; }
-function renderMatch3(t) { const pairs = getPairs(); const vals = [...pairs.map(p => p[0]), ...pairs.map(p => p[0])].slice(0, 12); return `<div class="quick-game" style="background:#fff8ee">${stageHeader(t, 'Pair Blast')}<div class="tile-grid">${vals.map((v, i) => `<button class="zq-tile ${state.match3.selected.includes(i) ? 'selected' : ''}" data-match3="${i}" data-word="${v}">${v}</button>`).join('')}</div><div class="game-tip">揭開兩張一樣的牌，配對成功得一分</div></div>`; }
+function renderTile(t) {
+  const pairs = getPairs();
+  const pool = stableShuffle(`tile|${pairs.length}`, [...pairs.map((p, i) => ({ id: `${i}w`, k: i, v: p[0] })), ...pairs.map((p, i) => ({ id: `${i}p`, k: i, v: p[1] }))], (arr) => arr.every((o, i) => i === 0 || o.k !== arr[i - 1].k));
+  const shown = pool.filter(o => !state.tile.cleared.includes(o.id));
+  const sel = state.tile.selected;
+  return `<div class="quick-game">${stageHeader(t, 'Tile Match')}<div class="tile-grid">${shown.map(o => `<button class="zq-tile ${sel.some(s => s.id === o.id) ? 'selected' : ''}" data-tile="${o.id}" data-pair="${o.k}">${o.v}</button>`).join('')}</div><div class="game-tip">把同一組的漢字和拼音點掉 · <b>${state.tile.cleared.length / 2}/${pairs.length}</b> 組</div></div>`;
+}
+function renderMatch3(t) {
+  const pairs = getPairs();
+  const pool = stableShuffle(`match3|${pairs.length}`, [...pairs.map((p, i) => ({ id: `${i}a`, k: i, v: p[0] })), ...pairs.map((p, i) => ({ id: `${i}b`, k: i, v: p[0] }))], (arr) => arr.every((o, i) => i === 0 || o.k !== arr[i - 1].k));
+  const shown = pool.filter(o => !state.match3.cleared.includes(o.id));
+  const sel = state.match3.selected;
+  return `<div class="quick-game" style="background:#fff8ee">${stageHeader(t, 'Pair Blast')}<div class="tile-grid">${shown.map(o => `<button class="zq-tile ${sel.some(s => s.id === o.id) ? 'selected' : ''}" data-match3="${o.id}" data-pair="${o.k}">${o.v}</button>`).join('')}</div><div class="game-tip">揭開兩張一樣的牌消除 · <b>${state.match3.cleared.length / 2}/${pairs.length}</b> 組</div></div>`;
+}
 function renderWhack(t) {
   const pairs = getPairs(); const target = pairs[state.whack.target % pairs.length][0];
   return `<div class="quick-game" style="background:linear-gradient(135deg,#f6f8ef,#eef6f4)">${stageHeader(t, 'Whack A Word')}<div class="mini-note">只打「<b>${target}</b>」，其他字不要打</div><div class="whack-grid">${Array.from({ length: 9 }, (_, i) => `<button class="whack-hole" data-hole="${i}"></button>`).join('')}</div><div class="game-tip">命中 <b>${state.whack.score}</b> 次 · 打錯會扣分</div></div>`;
 }
 function renderListen(t) {
   const pairs = getPairs(); const cur = state.listen.q % pairs.length;
-  const options = shuffleBy(pairs.map((p, i) => ({ w: p[0], i })), 9).slice(0, Math.min(4, pairs.length));
-  if (!options.some(o => o.w === pairs[cur][0])) options[0] = { w: pairs[cur][0], i: cur };
+  const answer = { w: pairs[cur][0], i: cur };
+  const others = stableShuffle(`listen|${cur}`, pairs.map((p, i) => ({ w: p[0], i })).filter(o => o.i !== cur));
+  const options = stableShuffle(`listen-order|${cur}`, [answer, ...others].slice(0, Math.min(4, pairs.length)), (arr) => arr.length < 2 || arr[0].i !== cur);
   const chipList = options.map(o => ({ label: `<span style="font-size:20px">${o.w}</span>`, attr: `data-listen="${o.w}"`, cls: state.listen.wrong === o.w ? 'wrong' : '' }));
   return `<div class="simple-game" style="background:linear-gradient(135deg,#f4f8fb,#f7f4fb)">${stageHeader(t, 'Listen & Pick')}<button class="listen-speaker" id="speakBtn" aria-label="再聽一次">♪</button><div class="mini-note">按喇叭再聽一次，然後選出正確的漢字</div>${chips(chipList)}<div class="game-tip">答對 <b>${state.listen.score}</b> 題 · 共 ${pairs.length} 題</div></div>`;
 }
@@ -5361,7 +5401,7 @@ function bind(el, fn) { if (!el || el.__ccBound) return; el.__ccBound = true; el
 function bindStageEvents() {
   $$('.word-chip, .zq-tile, .connect-item, .answer-options button').forEach(el => el.addEventListener('pointerdown', () => sfx.flip()));
   if (activeId === 'memory') $$('[data-card]').forEach(btn => bind(btn, memoryClick));
-  if (activeId === 'connect') $$('[data-connect]').forEach(btn => bind(btn, connectClick));
+  if (activeId === 'connect') { $$('[data-connect]').forEach(btn => bind(btn, connectClick)); bind($('#reshuffle'), () => { shuffleEpoch++; renderStage(); toast('已重新洗牌'); }); }
   if (activeId === 'chain') $$('[data-chain]').forEach(btn => bind(btn, chainClick));
   if (activeId === 'radical') $$('[data-radical]').forEach(btn => bind(btn, radicalClick));
   if (activeId === 'sentence') { $$('[data-sentence]').forEach(btn => bind(btn, sentenceClick)); bind($('#undoSentence'), () => { state.sentence.picked.pop(); state.sentence.wrong = false; sfx.tick(); renderStage(); }); }
@@ -5422,13 +5462,14 @@ function sentenceClick(e) {
   renderStage();
 }
 function match3Click(e) {
-  const id = Number(e.currentTarget.dataset.match3); if (state.match3.selected.includes(id)) return;
-  state.match3.selected.push(id); renderStage();
+  const id = e.currentTarget.dataset.match3; const k = Number(e.currentTarget.dataset.pair);
+  if (state.match3.selected.some(s => s.id === id)) return;
+  state.match3.selected.push({ id, k }); renderStage();
   if (state.match3.selected.length === 2) {
-    const btns = $$('[data-match3]');
-    const a = btns[state.match3.selected[0]].dataset.word, b = btns[state.match3.selected[1]].dataset.word;
-    if (a === b) { state.match3.score++; reward('消掉一組！', e.currentTarget); }
-    else penalize('兩張牌不一樣', e.currentTarget);
+    const [a, b] = state.match3.selected;
+    const node = $(`[data-match3="${b.id}"]`);
+    if (a.k === b.k) { state.match3.cleared.push(a.id, b.id); state.match3.score++; reward('消掉一組！', node); }
+    else penalize('兩張牌不一樣', node);
     setTimeout(() => { state.match3.selected = []; renderStage(); }, 500);
   }
 }
@@ -5477,13 +5518,14 @@ function spinWheel() {
 }
 function rollBoard() { const roll = Math.floor(Math.random() * 6) + 1; sfx.spin(); $('#rollResult').textContent = `擲出 ${roll} 點 · 前進 ${roll} 格`; popText(`+${roll} 格`, $('#rollResult'), '#3eaaa7'); toast(`擲出 ${roll} 點！`); }
 function tileClick(e) {
-  const id = Number(e.currentTarget.dataset.tile); if (state.tile.selected.includes(id)) return;
-  state.tile.selected.push(id); renderStage();
+  const id = e.currentTarget.dataset.tile; const k = Number(e.currentTarget.dataset.pair);
+  if (state.tile.selected.some(s => s.id === id)) return;
+  state.tile.selected.push({ id, k }); renderStage();
   if (state.tile.selected.length === 2) {
-    const buttons = $$('[data-tile]');
-    const a = buttons[state.tile.selected[0]].textContent, b = buttons[state.tile.selected[1]].textContent;
-    if (a === b || activeId === 'tile') { state.tile.score++; reward('消除成功！', e.currentTarget); }
-    else penalize('找找相關的詞語', e.currentTarget);
+    const [a, b] = state.tile.selected;
+    const node = $(`[data-tile="${b.id}"]`);
+    if (a.k === b.k) { state.tile.cleared.push(a.id, b.id); state.tile.score++; reward('消除成功！', node); }
+    else penalize('這兩張不是同一組', node);
     setTimeout(() => { state.tile.selected = []; renderStage(); }, 450);
   }
 }
@@ -5497,7 +5539,7 @@ function answerClick(e) {
 }
 
 /* ---------------- 控制 ---------------- */
-function resetGame() { clearStageTimers(); const keepId = activeId; state = freshState(); activeId = keepId; combo = 0; sfx.tick(); renderStage(); toast('本局已重設'); }
+function resetGame() { clearStageTimers(); shuffleEpoch++; orderCache.clear(); const keepId = activeId; state = freshState(); activeId = keepId; combo = 0; sfx.tick(); renderStage(); toast('本局已重設（重新洗牌）'); }
 function toggleSound() {
   fxState.sound = !fxState.sound;
   try { localStorage.setItem('zq-sound', fxState.sound ? 'on' : 'off'); } catch (e) {}
