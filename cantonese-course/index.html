@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="yuhe-build" content="20261129193543">
+<meta name="yuhe-build" content="20261129194707">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>粵語學堂 · Canto Class — 學粵語，由聲調開始</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230e7c7b'/><text x='50' y='72' font-size='60' text-anchor='middle' fill='%23fffdf8' font-family='serif'>粵</text></svg>">
@@ -1334,6 +1334,39 @@ body.cert-lock{overflow:hidden;}
 .wt-txt b { font-size: 19px; font-weight: 700; color: var(--ink); line-height: 1.45; }
 .wt-txt small { font-size: 12.5px; color: var(--muted, #7a8a87); }
 @media (max-width: 720px) { .wt-row { grid-template-columns: 64px 1fr auto; } }
+/* 🎭 一齊講：小荷荷開口、孩子接住講（固定套路，全程唔使錄音） */
+.dlg-run { position: fixed; inset: 0; z-index: 1240; background: rgba(6, 28, 27, .74);
+           display: flex; align-items: center; justify-content: center; padding: 20px; }
+.dlg-run-box { width: min(1080px, 96vw); max-height: 94vh; overflow: auto; background: #fbfffe;
+               border: 3px solid #0e7c7b; border-radius: 22px; padding: 16px 20px 18px;
+               box-shadow: 0 26px 60px rgba(0, 0, 0, .35); display: flex; flex-direction: column; gap: 12px; }
+.dr-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid #dff0ed; padding-bottom: 10px; }
+.dr-title { font-size: 20px; font-weight: 800; color: #12403e; }
+.dr-prog { font-size: 15px; font-weight: 700; color: #0e7c7b; background: #e8f5f2; border-radius: 999px; padding: 3px 12px; }
+.dr-role { margin-left: auto; font: inherit; font-size: 15px; font-weight: 700; color: #6b4fa0;
+           background: #f3edfb; border: 2px solid #c2abe4; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.dr-close { font: inherit; font-size: 17px; font-weight: 800; color: #8a5a5a; background: #fdeeee;
+            border: 2px solid #e7c3c3; border-radius: 999px; width: 40px; height: 40px; cursor: pointer; }
+.dr-stage { min-height: 248px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 10px; text-align: center; background: #fff; border: 2px dashed #cfe0dc; border-radius: 18px; padding: 20px 16px; }
+.dr-stage.mine { border-style: solid; border-color: #d8a63a; background: #fffdf3; }
+.dr-who { font-size: 17px; font-weight: 800; color: #7a5cb0; letter-spacing: .04em; }
+.dr-stage.mine .dr-who { color: #a9791d; }
+.dr-say { font-size: 34px; line-height: 1.35; font-weight: 800; color: #12403e; }
+.dr-stage.mine .dr-say { font-size: 40px; color: #8a5a00; }
+.dr-jp { font-size: 17px; color: #7a8a87; }
+.dr-hint { font-size: 16px; color: #6c7f7d; min-height: 22px; }
+.dr-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.dr-btn { font: inherit; font-size: 18px; font-weight: 700; color: #12403e; background: #fff;
+          border: 2px solid #9fc7c3; border-radius: 14px; padding: 12px 20px; cursor: pointer; }
+.dr-btn:hover { background: #f0faf8; }
+.dr-btn.dr-main { background: #0e7c7b; color: #fff; border-color: #0e7c7b; }
+.dr-btn.dr-main:hover { background: #0b6b6a; }
+.dr-tip { font-size: 15px; color: #6c7f7d; text-align: center; }
+.dr-open { margin-left: 8px; font: inherit; font-size: 14px; font-weight: 800; color: #fff; background: #7a5cb0;
+           border: 2px solid #6b4fa0; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.dr-open:hover { background: #6b4fa0; }
+@media (max-width: 720px) { .dr-say { font-size: 26px; } .dr-stage.mine .dr-say { font-size: 30px; } .dr-btn { font-size: 16px; padding: 10px 14px; } }
 /* 🎤 講講你嘅一星期（空白，孩子口頭講，唔寫字） */
 .lesson-myweek { background: linear-gradient(160deg, #eef7fb, #fdf7ee); border: 2px solid var(--teal); border-radius: 16px; padding: 12px 16px; margin: 10px 0 0; }
 .mw-grid { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
@@ -3671,10 +3704,126 @@ function weekTalkBlock(lesson){
     </div>`).join("");
   return `<div class="lesson-wtalk">
     <div class="tk-head">🎭 約時間 · ${escapeHtml(wt.title)} <span class="tk-set">${wt.lines.length} 句 · 兩人一句一句講</span>
-      <button type="button" class="tk-play" data-seq="${escapeHtml(keys)}" aria-label="成段聽一次">▶ 全段</button></div>
+      <button type="button" class="tk-play" data-seq="${escapeHtml(keys)}" aria-label="成段聽一次">▶ 全段</button>
+      <button type="button" class="dr-open" onclick="openDlgRun('${escapeHtml(lesson.id)}')" aria-label="同小荷荷一齊講">🎭 一齊講</button></div>
     <div class="wt-body">${rows}</div>
-    <div class="tk-hint">先成段聽一次，再一人一句：你做小荷荷、孩子做小男孩；第二次調反。孩子答得出「唔得，我幾點鐘要做咩」就過關。</div>
+    <div class="tk-hint">先成段聽一次，再按「🎭 一齊講」：小荷荷講一句，輪到你就講，講完自動接落去。孩子做小男孩（答人）；第二轉調反做小荷荷（問人）。</div>
   </div>`;
+}
+/* 🎭 一齊講：固定套路輪流講，小荷荷先開口，孩子接住；唔使錄音、唔評分 */
+let dlgRun = null;
+function dlgRunClose(){
+  if(!dlgRun) return;
+  clearTimeout(dlgRun.timer);
+  if(dlgRun.audio){ try{ dlgRun.audio.pause(); }catch(err){} dlgRun.audio = null; }
+  const box = document.getElementById("dlgRun");
+  if(box) box.remove();
+  dlgRun = null;
+}
+function openDlgRun(lid, role){
+  const lesson = DATA.lessons.find(l => l.id === lid);
+  const wt = lesson && lesson.weekTalk;
+  if(!wt || !wt.lines || !wt.lines.length) return;
+  dlgRunClose();
+  dlgRun = { lid, role: role || "小男孩", idx: -1, timer: null, audio: null, wt, done: false };
+  const box = document.createElement("div");
+  box.id = "dlgRun"; box.className = "dlg-run";
+  box.innerHTML = `<div class="dlg-run-box">
+      <div class="dr-top">
+        <span class="dr-title">🎭 ${escapeHtml(wt.title)}</span>
+        <span class="dr-prog" id="drProg">第 1／${wt.lines.length} 句</span>
+        <button type="button" class="dr-role" id="drRole" onclick="dlgSwapRole()">我做：小男孩 ⇄</button>
+        <button type="button" class="dr-close" onclick="dlgRunClose()" aria-label="收工">✖</button>
+      </div>
+      <div class="dr-stage" id="drStage"></div>
+      <div class="dr-bar">
+        <button type="button" class="dr-btn" id="drReplay" onclick="dlgReplay()">🔊 再聽一次</button>
+        <button type="button" class="dr-btn dr-main" id="drNext" onclick="dlgAdvance()">✅ 我講完喇</button>
+        <button type="button" class="dr-btn" onclick="dlgAdvance()">⏭ 跳過</button>
+      </div>
+      <div class="dr-tip">小荷荷講完會自動接落去；輪到你講時慢慢講，唔使急。唔記得就按「再聽一次」。</div>
+    </div>`;
+  document.body.appendChild(box);
+  dlgStep();
+}
+function dlgSwapRole(){
+  if(!dlgRun || dlgRun.done) return;
+  dlgRun.role = dlgRun.role === "小男孩" ? "小荷荷" : "小男孩";
+  const b = document.getElementById("drRole");
+  if(b) b.textContent = `我做：${dlgRun.role} ⇄`;
+  dlgRun.idx = -1;
+  dlgStep();
+}
+function dlgAdvance(){ if(dlgRun && !dlgRun.done) dlgStep(); }
+function dlgReplay(){
+  if(!dlgRun || dlgRun.idx < 0 || dlgRun.done) return;
+  const line = dlgRun.wt.lines[dlgRun.idx];
+  if(line) dlgPlay(line.audio, () => {});
+}
+function dlgPlay(key, onEnd){
+  if(!dlgRun) return;
+  clearTimeout(dlgRun.timer);
+  if(dlgRun.audio){ try{ dlgRun.audio.pause(); }catch(err){} }
+  const src = AUDIO[key];
+  if(!src){ dlgRun.timer = setTimeout(onEnd, 600); return; }
+  const a = new Audio(src);
+  dlgRun.audio = a;
+  let ended = false;
+  const fin = () => { if(ended) return; ended = true; if(dlgRun && dlgRun.audio === a) dlgRun.audio = null; onEnd(); };
+  a.onended = fin;
+  a.onerror = fin;
+  a.play().catch(fin);
+}
+function dlgStep(){
+  if(!dlgRun) return;
+  clearTimeout(dlgRun.timer);
+  if(dlgRun.audio){ try{ dlgRun.audio.pause(); }catch(err){} dlgRun.audio = null; }
+  dlgRun.idx += 1;
+  const lines = dlgRun.wt.lines;
+  const prog = document.getElementById("drProg");
+  const stage = document.getElementById("drStage");
+  if(!stage) return;
+  if(dlgRun.idx >= lines.length){ dlgDone(); return; }
+  const line = lines[dlgRun.idx];
+  const mine = line.who === dlgRun.role;
+  if(prog) prog.textContent = `第 ${dlgRun.idx + 1}／${lines.length} 句`;
+  stage.className = "dr-stage" + (mine ? " mine" : "");
+  stage.innerHTML = `<div class="dr-who">${escapeHtml(line.who)}${mine ? " · 你" : ""}</div>
+    <div class="dr-say">${mine ? "🗣️ 輪到你講" : "👂 聽住…"}</div>
+    <div class="dr-jp" id="drJp">${mine ? "" : escapeHtml(line.jp)}</div>
+    <div class="dr-hint" id="drHint">${mine ? "唔記得就按「🔊 再聽一次」。" : ""}</div>`;
+  if(!mine){
+    dlgPlay(line.audio, () => { if(dlgRun) dlgRun.timer = setTimeout(() => { if(dlgRun) dlgStep(); }, 550); });
+    return;
+  }
+  /* 輪到孩子：先靜 4 秒讓他自己講，然後自動示範一次，再等 2 秒接下去 */
+  let left = 4;
+  const myIdx = dlgRun.idx;
+  const hint = () => { const el = document.getElementById("drHint"); if(el) el.textContent = left > 0 ? `${left} 秒後我會講一次你聽（你講得到就按「✅ 我講完喇」）` : "聽吓我點講…"; };
+  hint();
+  const tick = () => {
+    if(!dlgRun || dlgRun.idx !== myIdx) return;
+    left -= 1;
+    if(left > 0){ hint(); dlgRun.timer = setTimeout(tick, 1000); return; }
+    const jp = document.getElementById("drJp");
+    if(jp) jp.innerHTML = `<b>${escapeHtml(line.text)}</b><br><small>${escapeHtml(line.jp)}</small>`;
+    hint();
+    dlgPlay(line.audio, () => { if(dlgRun) dlgRun.timer = setTimeout(() => { if(dlgRun) dlgStep(); }, 2000); });
+  };
+  dlgRun.timer = setTimeout(tick, 1000);
+}
+function dlgDone(){
+  if(!dlgRun) return;
+  dlgRun.done = true;
+  const stage = document.getElementById("drStage");
+  const prog = document.getElementById("drProg");
+  if(prog) prog.textContent = "完成";
+  if(stage){
+    stage.className = "dr-stage mine";
+    stage.innerHTML = `<div class="dr-say">🎉 講完喇！</div>
+      <div class="dr-hint">你同小荷荷傾完一段偈。想再嚟一次，按「🔊 再聽一次」或者調反角色。</div>`;
+  }
+  try{ notePractice(dlgRun.lid, "同小荷荷對話", 5); }catch(err){ addPoints(5, "同小荷荷對話"); }
 }
 /* 🎤 講講你嘅一星期：留空七行，老師問、孩子答（唔使寫字） */
 function myWeekBlock(lesson){
