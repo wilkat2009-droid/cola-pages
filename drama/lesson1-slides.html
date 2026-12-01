@@ -236,10 +236,6 @@ img.art{object-fit:contain;border-radius:clamp(8px,1.4vmin,20px)}
 .notes-body b{color:var(--gold);font-weight:600;margin-right:.5em}
 .notes-body::-webkit-scrollbar{width:8px}
 .notes-body::-webkit-scrollbar-thumb{background:rgba(246,241,231,.2);border-radius:4px}
-
-/* 節次與上課日期 —— 每一頁右下角都帶著，截圖任何一頁都能當上課憑據 */
-.cover-date{font-size:clamp(13px,1.75vmin,24px);letter-spacing:.05em;color:rgba(246,241,231,.56);margin:.45em 0 0;font-variant-numeric:tabular-nums}
-@media (max-width:900px){.cover-date{font-size:14px}}
 </style>
 </head>
 <body>
@@ -365,7 +361,6 @@ img.art{object-fit:contain;border-radius:clamp(8px,1.4vmin,20px)}
       <div>
         <h1 class="cover-title anim">戲劇是什麼？</h1>
         <p class="cover-sub anim">第 1 節</p>
-        <p class="cover-date">2026 年 10 月 9 日（星期五）</p>
       </div>
       <div class="cover-art anim">
         <img class="art" src="assets/art/L1-p01.webp" alt="舞台上聚光燈照著一個演員，台前是一排觀眾席">
@@ -757,7 +752,7 @@ img.art{object-fit:contain;border-radius:clamp(8px,1.4vmin,20px)}
 
 </div>
 
-<div class="pageno" id="pageno">第 1 節 · 10/09 ｜ 1 / 20</div>
+<div class="pageno" id="pageno">1 / 20</div>
 <div class="bar"><i id="barFill"></i></div>
 
 <!-- ================= 計時器浮層（T） ================= -->
@@ -786,7 +781,6 @@ img.art{object-fit:contain;border-radius:clamp(8px,1.4vmin,20px)}
   "use strict";
   var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
   var total  = slides.length;
-  var LESSON_STAMP = "第 1 節 · 10/09 ｜ ";
   var pageno = document.getElementById("pageno");
   var barFill = document.getElementById("barFill");
   var timerOv = document.getElementById("timerOv");
@@ -814,7 +808,7 @@ img.art{object-fit:contain;border-radius:clamp(8px,1.4vmin,20px)}
     s.classList.remove("active");
     void s.offsetWidth;             /* 強制 reflow，讓動效重播 */
     s.classList.add("active");
-    pageno.textContent = LESSON_STAMP + (cur + 1) + " / " + total;
+    pageno.textContent = (cur + 1) + " / " + total;
     barFill.style.width = ((cur + 1) / total * 100) + "%";
     try { history.replaceState(null, "", "#" + (cur + 1)); }
     catch (e) { location.hash = String(cur + 1); }

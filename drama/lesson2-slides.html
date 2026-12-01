@@ -221,10 +221,6 @@ p{margin:0}
 .notes-body h4{font-family:var(--serif); color:var(--gold); margin:clamp(8px,1.6vh,20px) 0 .3em; font-size:1.05em}
 .notes-body ul{margin:.2em 0 .2em 1.2em; padding:0}
 .notes-body li{margin:.24em 0}
-
-/* 節次與上課日期 —— 每一頁右下角都帶著，截圖任何一頁都能當上課憑據 */
-.cover-date{font-size:clamp(13px,1.75vmin,24px);letter-spacing:.05em;color:rgba(246,241,231,.56);margin:.45em 0 0;font-variant-numeric:tabular-nums}
-@media (max-width:900px){.cover-date{font-size:14px}}
 </style>
 </head>
 <body>
@@ -234,7 +230,6 @@ p{margin:0}
 <section class="slide s-cover" data-timer="120">
   <h1 class="anim">舞台上有什麼？</h1>
   <p class="sub anim">第 2 節</p>
-        <p class="cover-date">2026 年 10 月 16 日（星期五）</p>
   <div class="cover-art anim" aria-hidden="true">
     <img class="art" src="assets/art/L2-p01.webp?v=1" alt="" loading="eager" decoding="async" data-art="L2-p01">
   </div>
@@ -815,7 +810,7 @@ p{margin:0}
 </div>
 
 <!-- ---------- 固定介面 ---------- -->
-<div class="pager" id="pager">第 2 節 · 10/16 ｜ 1 / 21</div>
+<div class="pager" id="pager">1 / 21</div>
 <div class="bar"><i id="bar"></i></div>
 
 <!-- ---------- 計時器浮層 ---------- -->
@@ -840,7 +835,6 @@ p{margin:0}
   "use strict";
 
   var slides   = Array.prototype.slice.call(document.querySelectorAll(".slide"));
-  var LESSON_STAMP = "第 2 節 · 10/16 ｜ ";
   var pager    = document.getElementById("pager");
   var bar      = document.getElementById("bar");
   var timerOv  = document.getElementById("timerOv");
@@ -878,7 +872,7 @@ p{margin:0}
     for (var k=0;k<anims.length;k++){ anims[k].style.animationDelay = (k*0.1).toFixed(2)+"s"; }
     void s.offsetWidth;
     s.classList.add("run");
-    pager.textContent = LESSON_STAMP + (i+1)+" / "+slides.length;
+    pager.textContent = (i+1)+" / "+slides.length;
     bar.style.width = ((i+1)/slides.length*100)+"%";
     if (push !== false){ try{ history.replaceState(null,"","#"+(i+1)); }catch(e){ /* file:// 或舊瀏覽器 */ } }
     remain = slideSeconds(); stopTick(); renderClock();
