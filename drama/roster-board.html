@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2316202c'/%3E%3Cg stroke='%23e0b25c' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 20h56v34a28 28 0 0 1-56 0z'/%3E%3Cpath d='M40 58a13 13 0 0 0 20 0'/%3E%3C/g%3E%3Ccircle cx='39' cy='37' r='4' fill='%23e0b25c'/%3E%3Ccircle cx='61' cy='37' r='4' fill='%23e0b25c'/%3E%3C/svg%3E">
+<title>名單 · 分組 · 選角</title>
+<style>
+  :root{
+    --bg:#0d131c; --bg-2:#16202c;
+    --cream:#f6f1e7; --cream-dim:rgba(246,241,231,.72); --cream-faint:rgba(246,241,231,.42);
+    --border-subtle:rgba(246,241,231,.14); --surface-tint:rgba(246,241,231,.06);
+    --gold:#e0b25c; --gold-hover:#ecc474; --ink-on-gold:#1c1204;
+    --terra:#d8674a; --teal:#43a89f;
+    --accent:var(--gold);
+    --accent-secondary:var(--teal);
+    --serif:"Songti TC","Noto Serif TC","Source Han Serif TC","PingFang TC",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;overflow:hidden}
+  body{
+    background:
+      radial-gradient(1100px 620px at 84% -12%, rgba(224,178,92,.15), transparent 62%),
+      radial-gradient(900px 560px at 6% 110%, rgba(67,168,159,.11), transparent 62%),
+      var(--bg);
+    color:var(--cream);
+    font-family:var(--sans);
+    font-size:clamp(22px,2.8vmin,42px);
+    line-height:1.4;
+  }
+  .deck{position:fixed;inset:0}
+
+  .slide{
+    position:absolute; inset:0; display:none; flex-direction:column;
+    padding:clamp(14px,2.4vmin,34px) clamp(18px,3.2vmin,52px);
+    padding-bottom:clamp(18px,3vmin,42px);
+    overflow:hidden; gap:clamp(10px,1.8vmin,26px);
+  }
+  .slide.active{display:flex}
+
+  .s-title{font-family:var(--serif); font-weight:600; font-size:min(clamp(46px,8vmin,132px),90vw); line-height:1.1; margin:0}
+  .s-kicker{font-size:clamp(20px,2.6vmin,38px); color:var(--accent-secondary); letter-spacing:.18em; margin:0}
+  b.hi{color:var(--accent); font-weight:inherit}
+  b.tl{color:var(--accent-secondary); font-weight:inherit}
+
+  /* ---------- 封面 ---------- */
+  .s-cover{justify-content:center; align-items:center; text-align:center; gap:clamp(14px,2.4vmin,34px)}
+  .cover-tag{font-size:clamp(20px,2.4vmin,34px); letter-spacing:.34em; color:var(--accent-secondary)}
+  .cover-title{font-family:var(--serif); font-size:min(clamp(54px,10vmin,160px),88vw); font-weight:600; line-height:1.06; margin:0}
+  .cover-sub{font-size:clamp(22px,2.8vmin,44px); color:var(--cream-dim)}
+  .cover-num{font-family:var(--serif); font-size:min(clamp(60px,11vmin,180px),60vw); color:var(--accent); line-height:1}
+
+  /* ---------- 名單（全班 5×4） ---------- */
+  .roll-grid{display:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:repeat(4,1fr); gap:clamp(8px,1.3vmin,18px); flex:1; min-height:0}
+  .roll-cell{
+    background:var(--surface-tint); border:1.5px solid var(--border-subtle); border-radius:16px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.12em;
+    min-height:0; overflow:hidden; padding:clamp(6px,1vmin,14px);
+  }
+  .roll-cell.y3{border-left:5px solid rgba(224,178,92,.55)}
+  .roll-cell.y4{border-left:5px solid rgba(67,168,159,.6)}
+  .roll-cell .rn{font-size:clamp(24px,3.7vmin,60px); font-weight:700; line-height:1.1; white-space:nowrap}
+  .roll-cell .rc{font-size:clamp(13px,1.75vmin,28px); color:var(--cream-faint); letter-spacing:.12em; white-space:nowrap}
+
+  /* ---------- 兩隊 ---------- */
+  .team-wrap{display:grid; grid-template-columns:1.12fr 1fr; gap:clamp(14px,2.2vmin,34px); flex:1; min-height:0}
+  .team-col{border-radius:20px; padding:clamp(12px,2vmin,26px); display:flex; flex-direction:column; gap:.5em; min-height:0; overflow:hidden}
+  .team-left{background:linear-gradient(180deg, rgba(224,178,92,.16), rgba(224,178,92,.05)); border:1.5px solid rgba(224,178,92,.42)}
+  .team-right{background:linear-gradient(180deg, rgba(67,168,159,.16), rgba(67,168,159,.05)); border:1.5px solid rgba(67,168,159,.42)}
+  .team-head{display:flex; align-items:baseline; gap:.5em; justify-content:space-between}
+  .team-head h2{margin:0; font-size:clamp(24px,3vmin,48px); font-family:var(--serif); font-weight:600}
+  .team-left .team-head h2{color:var(--gold)}
+  .team-right .team-head h2{color:var(--teal)}
+  .team-head .cnt{font-size:clamp(18px,2.1vmin,32px); color:var(--cream-dim)}
+  .team-list{display:flex; flex-direction:column; justify-content:space-between; gap:.1em; overflow:hidden; flex:1; min-height:0}
+  .team-row{display:flex; align-items:baseline; gap:.7em; font-size:clamp(20px,2.95vmin,48px);
+            border-bottom:1px dashed rgba(246,241,231,.16); padding:.1em 0 .14em}
+  .team-row .r-role{font-weight:600; white-space:nowrap}
+  .team-row .r-name{color:var(--cream-faint); font-size:.86em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-left:auto}
+  .team-row .r-name.filled{color:var(--cream); font-weight:600}
+
+  /* ---------- 抽人 ---------- */
+  .draw-wrap{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(14px,2.2vmin,34px); min-height:0}
+  .draw-stage{
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:clamp(10px,1.8vmin,26px);
+    width:100%; min-height:clamp(120px,26vmin,340px);
+  }
+  .draw-name{
+    font-family:var(--serif); font-weight:600;
+    font-size:min(clamp(40px,8vmin,120px),80vw); line-height:1.1;
+    padding:.08em .3em; border-radius:16px;
+    background:rgba(224,178,92,.12); border:2px solid rgba(224,178,92,.45); color:var(--cream);
+  }
+  .draw-name small{display:block; font-family:var(--sans); font-size:.2em; letter-spacing:.24em; color:var(--accent-secondary); margin-top:.3em}
+  .draw-name.empty{background:none; border:2px dashed var(--border-subtle); color:var(--cream-faint); font-size:min(clamp(28px,4.4vmin,64px),70vw)}
+  .draw-roll{animation:roll .32s ease-out}
+  @keyframes roll{from{transform:translateY(-14px); opacity:.2} to{transform:translateY(0); opacity:1}}
+
+  .btn-row{display:flex; gap:clamp(8px,1.4vmin,18px); flex-wrap:wrap; justify-content:center}
+  .pill{
+    font:inherit; font-size:clamp(18px,2.1vmin,32px); font-weight:700;
+    padding:.5em 1.1em; border-radius:999px; cursor:pointer;
+    background:rgba(224,178,92,.16); color:var(--cream); border:1.6px solid rgba(224,178,92,.55);
+    transition:background .15s, transform .12s, border-color .15s;
+  }
+  .pill:hover{background:rgba(224,178,92,.3); border-color:var(--gold)}
+  .pill:active{transform:scale(.97)}
+  .pill.alt{background:rgba(67,168,159,.16); border-color:rgba(67,168,159,.55)}
+  .pill.alt:hover{background:rgba(67,168,159,.3); border-color:var(--teal)}
+  .pill.ghost{background:transparent; border-color:var(--border-subtle); color:var(--cream-dim)}
+
+  /* ---------- 分組 ---------- */
+  .grp-grid{display:grid; gap:clamp(10px,1.6vmin,22px); flex:1; min-height:0}
+  .grp-grid.g2{grid-template-columns:repeat(2,1fr)}
+  .grp-grid.g4{grid-template-columns:repeat(4,1fr)}
+  .grp-grid.g5{grid-template-columns:repeat(5,1fr)}
+  .grp-col{
+    background:var(--surface-tint); border:1.5px solid var(--border-subtle); border-radius:18px;
+    padding:clamp(10px,1.6vmin,22px); display:flex; flex-direction:column; gap:.3em; min-height:0; overflow:hidden;
+  }
+  .grp-col .grp-no{font-size:clamp(15px,2vmin,32px); letter-spacing:.14em; color:var(--accent-secondary); font-weight:700}
+  .grp-list{display:flex; flex-direction:column; justify-content:space-between; flex:1; min-height:0; padding:.2em 0}
+  .grp-col .nm{font-size:clamp(20px,3.4vmin,60px); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+  /* ---------- 選角 ---------- */
+  .cast-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:clamp(8px,1.3vmin,18px); flex:1; min-height:0}
+  .cast-cell{
+    background:var(--surface-tint); border:1.6px solid var(--border-subtle); border-radius:16px;
+    padding:clamp(8px,1.2vmin,16px); display:flex; flex-direction:column; justify-content:center; gap:.22em;
+    cursor:pointer; min-height:0; overflow:hidden; transition:border-color .15s, background .15s;
+    text-align:center;
+  }
+  .cast-cell:hover{border-color:var(--gold); background:rgba(224,178,92,.12)}
+  .cast-cell .c-role{font-size:clamp(17px,2.45vmin,40px); font-weight:700; line-height:1.2}
+  .cast-cell .c-name{font-size:clamp(15px,2.1vmin,36px); color:var(--cream-faint); line-height:1.2; min-height:1.2em}
+  .cast-cell.filled{border-color:rgba(224,178,92,.6); background:rgba(224,178,92,.1)}
+  .cast-cell.filled .c-name{color:var(--gold); font-weight:700}
+  .cast-cell.t-right{border-left:4px solid rgba(67,168,159,.6)}
+  .cast-cell.t-left{border-left:4px solid rgba(224,178,92,.6)}
+
+  /* 選人覆蓋層 */
+  .pick{
+    position:fixed; inset:0; z-index:60; display:none; flex-direction:column;
+    background:rgba(5,8,12,.95); padding:clamp(16px,2.6vmin,40px); gap:clamp(12px,1.8vmin,26px);
+  }
+  .pick.open{display:flex}
+  .pick-head{display:flex; align-items:baseline; gap:.7em; flex-wrap:wrap}
+  .pick-head h3{margin:0; font-family:var(--serif); font-size:clamp(26px,3.6vmin,56px); font-weight:600; color:var(--gold)}
+  .pick-head span{font-size:clamp(17px,2vmin,30px); color:var(--cream-dim)}
+  .pick-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:clamp(8px,1.3vmin,18px); flex:1; min-height:0; overflow:auto}
+  .pick-btn{
+    font:inherit; font-size:clamp(18px,2.2vmin,34px); font-weight:600; cursor:pointer;
+    background:var(--surface-tint); color:var(--cream); border:1.5px solid var(--border-subtle);
+    border-radius:14px; padding:.35em .2em; display:flex; flex-direction:column; gap:.14em; align-items:center; justify-content:center;
+  }
+  .pick-btn small{font-size:.58em; color:var(--cream-faint); font-weight:400}
+  .pick-btn:hover{border-color:var(--gold); background:rgba(224,178,92,.16)}
+  .pick-btn.taken{opacity:.42}
+  .pick-foot{display:flex; gap:clamp(8px,1.4vmin,18px); flex-wrap:wrap}
+
+  /* ---------- 頁腳 / 進度 ---------- */
+  .progress{position:fixed; left:0; right:0; bottom:0; height:4px; background:rgba(246,241,231,.08); z-index:40}
+  .progress > i{display:block; height:100%; width:100%; background:linear-gradient(90deg,var(--gold),var(--teal)); transform:scaleX(0); transform-origin:left; transition:transform .22s ease}
+  .pageno{
+    position:fixed; right:clamp(12px,2vmin,26px); bottom:clamp(10px,1.8vmin,22px); z-index:41;
+    font-size:clamp(13px,1.5vmin,22px); color:var(--cream-faint); letter-spacing:.1em;
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <!-- 1 封面 -->
+  <section class="slide s-cover active">
+    <p class="cover-tag">仁愛堂田家炳小學 · 普通話話劇</p>
+    <h1 class="cover-title">名單 · 分組 · <b class="hi">選角</b></h1>
+    <p class="cover-sub">《我們家的味道》</p>
+    <p class="cover-num">20</p>
+  </section>
+
+  <!-- 2 全班名單 -->
+  <section class="slide">
+    <div class="roll-grid" id="rollGrid"></div>
+  </section>
+
+  <!-- 3 兩隊 -->
+  <section class="slide">
+    <div class="team-wrap">
+      <div class="team-col team-left">
+        <div class="team-head"><h2>台左後台</h2><span class="cnt" id="cntL"></span></div>
+        <div class="team-list" id="listL"></div>
+      </div>
+      <div class="team-col team-right">
+        <div class="team-head"><h2>台右後台</h2><span class="cnt" id="cntR"></span></div>
+        <div class="team-list" id="listR"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 抽人 -->
+  <section class="slide">
+    <div class="draw-wrap">
+      <div class="draw-stage" id="drawStage">
+        <div class="draw-name empty">抽籤</div>
+      </div>
+      <div class="btn-row">
+        <button class="pill" data-draw="1" type="button">1 位</button>
+        <button class="pill" data-draw="2" type="button">2 位</button>
+        <button class="pill" data-draw="4" type="button">4 位</button>
+        <button class="pill" data-draw="6" type="button">6 位</button>
+        <button class="pill alt" data-draw="all" type="button">全班</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 分組 -->
+  <section class="slide">
+    <div class="grp-grid g4" id="grpGrid"></div>
+    <div class="btn-row" style="flex:0 0 auto">
+      <button class="pill" data-grp="2" type="button">分 2 組</button>
+      <button class="pill" data-grp="4" type="button">分 4 組</button>
+      <button class="pill" data-grp="5" type="button">分 5 組</button>
+      <button class="pill alt" data-grp="7" type="button">分 7 組</button>
+    </div>
+  </section>
+
+  <!-- 6 選角 -->
+  <section class="slide">
+    <div class="cast-grid" id="castGrid"></div>
+    <div class="btn-row" style="flex:0 0 auto">
+      <button class="pill ghost" id="castClear" type="button">全部清空</button>
+    </div>
+  </section>
+
+</div>
+
+<div class="pick" id="pick">
+  <div class="pick-head">
+    <h3 id="pickRole">安仔</h3>
+    <span id="pickHint"></span>
+  </div>
+  <div class="pick-grid" id="pickGrid"></div>
+  <div class="pick-foot">
+    <button class="pill ghost" id="pickNone" type="button">留空</button>
+    <button class="pill ghost" id="pickClose" type="button">關閉</button>
+  </div>
+</div>
+
+<div class="progress"><i id="progressBar"></i></div>
+<div class="pageno" id="pageno">1 / 6</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ========== 資料 ========== */
+  var ROSTER = [
+    { no: 1,  cls: "3A", sid: 4,  name: "鍾泳翹" },
+    { no: 2,  cls: "3B", sid: 20, name: "蘇凱瀅" },
+    { no: 3,  cls: "3C", sid: 6,  name: "李康彤" },
+    { no: 4,  cls: "3C", sid: 12, name: "吳恩同" },
+    { no: 5,  cls: "3C", sid: 23, name: "邱月柔" },
+    { no: 6,  cls: "3D", sid: 16, name: "李悅薇" },
+    { no: 7,  cls: "3E", sid: 4,  name: "周泳鈿" },
+    { no: 8,  cls: "3E", sid: 7,  name: "黃一凡" },
+    { no: 9,  cls: "3E", sid: 11, name: "李柏麟" },
+    { no: 10, cls: "3E", sid: 12, name: "李星怡" },
+    { no: 11, cls: "3E", sid: 15, name: "盧巧瑩" },
+    { no: 12, cls: "3E", sid: 16, name: "陸睿陽" },
+    { no: 13, cls: "3E", sid: 21, name: "施馨堯" },
+    { no: 14, cls: "3E", sid: 24, name: "胡焯添" },
+    { no: 15, cls: "4B", sid: 15, name: "麥詠妍" },
+    { no: 16, cls: "4B", sid: 21, name: "王倚呈" },
+    { no: 17, cls: "4E", sid: 6,  name: "董家益" },
+    { no: 18, cls: "4E", sid: 16, name: "陸翊庭" },
+    { no: 19, cls: "4E", sid: 19, name: "潘蔚心" },
+    { no: 20, cls: "4E", sid: 20, name: "曾詠芯" }
+  ];
+
+  /* 台左 / 台右 = 劇中翼幕後台待命位置 */
+  var ROLES = [
+    { key: "anzai",    role: "安仔",     team: "L", block: "安仔一家" },
+    { key: "anba",     role: "安爸",     team: "L", block: "安仔一家" },
+    { key: "anma",     role: "安媽",     team: "L", block: "安仔一家" },
+    { key: "poipoi",   role: "外婆",     team: "L", block: "安仔一家" },
+    { key: "classA",   role: "A 班同學", team: "L", block: "A 班" },
+    { key: "bearcap",  role: "熊仔隊長", team: "L", block: "熊仔小隊" },
+    { key: "bear1",    role: "熊仔隊員一", team: "L", block: "熊仔小隊" },
+    { key: "bear2",    role: "熊仔隊員二", team: "L", block: "熊仔小隊" },
+    { key: "bear3",    role: "熊仔隊員三", team: "L", block: "熊仔小隊" },
+    { key: "bear4",    role: "熊仔隊員四", team: "L", block: "熊仔小隊" },
+    { key: "camera",   role: "攝影師",   team: "L", block: "攝影" },
+    { key: "mingzai",  role: "明仔",     team: "R", block: "明仔一家" },
+    { key: "mingba",   role: "明爸",     team: "R", block: "明仔一家" },
+    { key: "advisorA", role: "軍師甲",   team: "R", block: "明仔陣營" },
+    { key: "advisorB", role: "軍師乙",   team: "R", block: "明仔陣營" },
+    { key: "classB",   role: "B 班同學", team: "R", block: "B 班" },
+    { key: "host",     role: "主持人",   team: "R", block: "大會" },
+    { key: "judgeA",   role: "評審甲",   team: "R", block: "評審" },
+    { key: "judgeB",   role: "評審乙",   team: "R", block: "評審" },
+    { key: "judgeC",   role: "評審丙",   team: "R", block: "評審" }
+  ];
+
+  var STORE_KEY = "tkp-cast-2027-v1";
+  var cast = {};
+  try { cast = JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch (e) { cast = {}; }
+
+  /* ========== 工具 ========== */
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  /* 真隨機洗牌（Fisher–Yates） */
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function saveCast() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(cast)); } catch (e) {}
+  }
+  function nameOf(roleKey) { return cast[roleKey] || ""; }
+  function takenBy() {
+    var m = {};
+    for (var k in cast) { if (cast[k]) m[cast[k]] = k; }
+    return m;
+  }
+
+  /* ========== 2 名單 ========== */
+  function renderRoster() {
+    var grid = $("rollGrid");
+    if (!grid) return;
+    var order = ["3A", "3B", "3C", "3D", "3E", "4B", "4E"];
+    var sorted = [];
+    for (var i = 0; i < order.length; i++) {
+      var kids = ROSTER.filter(function (r) { return r.cls === order[i]; });
+      kids.sort(function (a, b) { return a.sid - b.sid; });
+      sorted = sorted.concat(kids);
+    }
+    var html = "";
+    for (var j = 0; j < sorted.length; j++) {
+      var k = sorted[j];
+      var yr = (k.cls.charAt(0) === "4") ? "y4" : "y3";
+      html += '<div class="roll-cell ' + yr + '">' +
+              '<div class="rn">' + k.name + '</div>' +
+              '<div class="rc">' + k.cls + "　" + k.sid + '</div></div>';
+    }
+    grid.innerHTML = html;
+  }
+
+  /* ========== 3 兩隊 ========== */
+  function renderTeams() {
+    var L = ROLES.filter(function (r) { return r.team === "L"; });
+    var R = ROLES.filter(function (r) { return r.team === "R"; });
+    function paint(box, list) {
+      var frag = "";
+      for (var i = 0; i < list.length; i++) {
+        var nm = nameOf(list[i].key);
+        frag += '<div class="team-row"><span class="r-role">' + list[i].role +
+                '</span><span class="r-name' + (nm ? " filled" : "") + '">' + (nm || "　") + "</span></div>";
+      }
+      box.innerHTML = frag;
+    }
+    paint($("listL"), L);
+    paint($("listR"), R);
+    $("cntL").textContent = L.length + " 個位置";
+    $("cntR").textContent = R.length + " 個位置";
+  }
+
+  /* ========== 4 抽人 ========== */
+  function renderDraw(list, label) {
+    var stage = $("drawStage");
+    stage.innerHTML = "";
+    if (!list.length) {
+      var e = el("div", "draw-name empty", "抽籤");
+      stage.appendChild(e);
+      return;
+    }
+    for (var i = 0; i < list.length; i++) {
+      var card = el("div", "draw-name");
+      card.appendChild(document.createTextNode(list[i].name));
+      var sm = el("small", null, list[i].cls + "　" + list[i].sid);
+      card.appendChild(sm);
+      card.classList.add("draw-roll");
+      stage.appendChild(card);
+    }
+  }
+
+  /* ========== 5 分組 ========== */
+  function renderGroups(n) {
+    var grid = $("grpGrid");
+    if (!grid) return;
+    grid.className = "grp-grid g" + (n <= 2 ? 2 : n === 4 ? 4 : n === 5 ? 5 : 4);
+    var kids = shuffle(ROSTER);
+    var buckets = [];
+    for (var i = 0; i < n; i++) buckets.push([]);
+    for (var k = 0; k < kids.length; k++) buckets[k % n].push(kids[k]);
+    var html = "";
+    for (var b = 0; b < n; b++) {
+      html += '<div class="grp-col"><div class="grp-no">第 ' + (b + 1) + " 組 · " + buckets[b].length + ' 人</div><div class="grp-list">';
+      for (var m = 0; m < buckets[b].length; m++) {
+        html += '<div class="nm">' + buckets[b][m].name + "</div>";
+      }
+      html += "</div></div>";
+    }
+    grid.innerHTML = html;
+  }
+
+  /* ========== 6 選角 ========== */
+  function renderCast() {
+    var grid = $("castGrid");
+    if (!grid) return;
+    var html = "";
+    for (var i = 0; i < ROLES.length; i++) {
+      var r = ROLES[i];
+      var nm = nameOf(r.key);
+      html += '<div class="cast-cell t-' + (r.team === "L" ? "left" : "right") + (nm ? " filled" : "") +
+              '" data-role="' + r.key + '">' +
+              '<div class="c-role">' + r.role + "</div>" +
+              '<div class="c-name">' + (nm || "—") + "</div></div>";
+    }
+    grid.innerHTML = html;
+    var cells = grid.querySelectorAll(".cast-cell");
+    for (var j = 0; j < cells.length; j++) {
+      cells[j].addEventListener("click", onCastClick);
+    }
+  }
+
+  var pickRoleKey = null;
+  function onCastClick() {
+    pickRoleKey = this.getAttribute("data-role");
+    var r = null;
+    for (var i = 0; i < ROLES.length; i++) if (ROLES[i].key === pickRoleKey) r = ROLES[i];
+    $("pickRole").textContent = r ? r.role : "";
+    $("pickHint").textContent = r ? (r.team === "L" ? "台左後台" : "台右後台") : "";
+    var grid = $("pickGrid");
+    grid.innerHTML = "";
+    var taken = takenBy();
+    for (var k = 0; k < ROSTER.length; k++) {
+      var kid = ROSTER[k];
+      var b = el("button", "pick-btn");
+      b.type = "button";
+      b.setAttribute("data-name", kid.name);
+      b.appendChild(document.createTextNode(kid.name));
+      var sm = el("small", null, kid.cls + " " + kid.sid);
+      b.appendChild(sm);
+      var holder = taken[kid.name];
+      if (holder && holder !== pickRoleKey) {
+        b.classList.add("taken");
+        b.appendChild(el("small", null, "已演 " + roleNameByKey(holder)));
+      }
+      b.addEventListener("click", function () {
+        cast[pickRoleKey] = this.getAttribute("data-name");
+        /* 同一個人不能同時佔兩個位置 */
+        for (var kk in cast) {
+          if (kk !== pickRoleKey && cast[kk] === cast[pickRoleKey]) cast[kk] = "";
+        }
+        saveCast();
+        closePick();
+        renderCast();
+        renderTeams();
+      });
+      grid.appendChild(b);
+    }
+    $("pick").classList.add("open");
+  }
+
+  function roleNameByKey(key) {
+    for (var i = 0; i < ROLES.length; i++) if (ROLES[i].key === key) return ROLES[i].role;
+    return "";
+  }
+  function closePick() { $("pick").classList.remove("open"); }
+
+  $("pickClose").addEventListener("click", closePick);
+  $("pickNone").addEventListener("click", function () {
+    if (pickRoleKey) { cast[pickRoleKey] = ""; saveCast(); }
+    closePick();
+    renderCast();
+    renderTeams();
+  });
+  $("castClear").addEventListener("click", function () {
+    cast = {};
+    saveCast();
+    renderCast();
+    renderTeams();
+  });
+
+  /* ========== 翻頁 ========== */
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var total = slides.length;
+  var idx = 0;
+  var pageno = $("pageno");
+  var progressBar = $("progressBar");
+
+  function show(i) {
+    if (i < 0) i = 0;
+    if (i > total - 1) i = total - 1;
+    slides[idx].classList.remove("active");
+    idx = i;
+    slides[idx].classList.add("active");
+    pageno.textContent = (idx + 1) + " / " + total;
+    progressBar.style.transform = "scaleX(" + ((idx + 1) / total) + ")";
+    if (location.hash !== "#" + (idx + 1)) history.replaceState(null, "", "#" + (idx + 1));
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (!$("pick").classList.contains("open")) {
+      if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); show(idx + 1); return; }
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); show(idx - 1); return; }
+      if (e.key === "Home") { e.preventDefault(); show(0); return; }
+      if (e.key === "End") { e.preventDefault(); show(total - 1); return; }
+    } else if (e.key === "Escape") { closePick(); return; }
+    if (e.key === "f" || e.key === "F") {
+      if (!document.fullscreenElement) { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
+      else if (document.exitFullscreen) { document.exitFullscreen(); }
+    }
+  });
+
+  /* ========== 按鈕 ========== */
+  var drawBtns = document.querySelectorAll("[data-draw]");
+  for (var d = 0; d < drawBtns.length; d++) {
+    drawBtns[d].addEventListener("click", function () {
+      var v = this.getAttribute("data-draw");
+      if (v === "all") { renderDraw(shuffle(ROSTER), "全班"); return; }
+      var n = parseInt(v, 10) || 1;
+      renderDraw(shuffle(ROSTER).slice(0, Math.min(n, ROSTER.length)), "");
+    });
+  }
+
+  var grpBtns = document.querySelectorAll("[data-grp]");
+  for (var g = 0; g < grpBtns.length; g++) {
+    grpBtns[g].addEventListener("click", function () {
+      renderGroups(parseInt(this.getAttribute("data-grp"), 10) || 4);
+    });
+  }
+
+  /* ========== 啟動 ========== */
+  renderRoster();
+  renderTeams();
+  renderCast();
+  renderGroups(4);
+  var start = parseInt((location.hash || "#1").replace("#", ""), 10);
+  show(isNaN(start) ? 0 : start - 1);
+})();
+</script>
+</body>
+</html>
