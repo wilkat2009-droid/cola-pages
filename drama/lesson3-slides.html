@@ -231,6 +231,10 @@
   .notes-body{font-size:clamp(20px,2.6vmin,38px); line-height:1.62}
   .notes-body p{margin:0 0 .7em}
   .notes-body .n-h{color:var(--gold); font-family:var(--serif)}
+
+/* 節次與上課日期 —— 每一頁右下角都帶著，截圖任何一頁都能當上課憑據 */
+.cover-date{font-size:clamp(13px,1.75vmin,24px);letter-spacing:.05em;color:rgba(246,241,231,.56);margin:.45em 0 0;font-variant-numeric:tabular-nums}
+@media (max-width:900px){.cover-date{font-size:14px}}
 </style>
 </head>
 <body>
@@ -239,6 +243,7 @@
 <!-- ══════════ 1 封面 ══════════ -->
 <section class="slide s-cover" data-timer="60">
   <p class="cover-sub anim">第 3 節</p>
+        <p class="cover-date">2026 年 11 月 13 日（星期五）</p>
   <h1 class="cover-title anim">我們要做的這齣戲</h1>
   <div class="cover-art anim">
     <img class="art" src="assets/art/L3-p01.webp?v=1" alt="" loading="eager" decoding="async" data-art="L3-p01">
@@ -840,7 +845,7 @@
 </div>
 
 <div class="progress"><i id="progressBar"></i></div>
-<div class="pageno" id="pageno">1 / 19</div>
+<div class="pageno" id="pageno">第 3 節 · 11/13 ｜ 1 / 19</div>
 
 <div class="overlay" id="timerOverlay" hidden>
   <div class="timer-inner">
@@ -870,6 +875,7 @@
   var total = slides.length;
   var idx = 0;
 
+  var LESSON_STAMP = "第 3 節 · 11/13 ｜ ";
   var pageno = document.getElementById("pageno");
   var progressBar = document.getElementById("progressBar");
   var timerOv = document.getElementById("timerOverlay");
@@ -925,7 +931,7 @@
     restartAnim(cur);
     quizStop();
     resetQuiz(cur);
-    pageno.textContent = (idx + 1) + " / " + total;
+    pageno.textContent = LESSON_STAMP + (idx + 1) + " / " + total;
     progressBar.style.transform = "scaleX(" + ((idx + 1) / total) + ")";
     timerSet(parseInt(cur.getAttribute("data-timer"), 10) || 0);
     if (!fromHash) setHash(idx);
