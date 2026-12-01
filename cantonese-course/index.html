@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="yuhe-build" content="20261202020711">
+<meta name="yuhe-build" content="20261202022404">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>粵語學堂 · Canto Class — 學粵語，由聲調開始</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230e7c7b'/><text x='50' y='72' font-size='60' text-anchor='middle' fill='%23fffdf8' font-family='serif'>粵</text></svg>">
@@ -3946,6 +3946,7 @@ function lessonDetailHTML(lesson){  const state = getProgress(lesson.id);
           <button class="mini-btn" data-action="game" data-style="order" data-lesson="${escapeHtml(lesson.id)}">🧩 句子排排砌</button>
           <button class="mini-btn" data-action="shadow" data-lesson="${escapeHtml(lesson.id)}">🎤 跟讀</button>
           <button class="mini-btn" data-action="review" data-lesson="${escapeHtml(lesson.id)}">🔁 復習</button>
+          ${Number(lesson.unit) === 5 ? `<a class="mini-btn" href="flash5.html" target="_blank" rel="noopener">🃏 閃卡</a>` : ""}
           <button class="mini-btn mastered" data-action="master" data-lesson="${escapeHtml(lesson.id)}" ${state.status === "mastered" ? "disabled" : ""}>${state.status === "mastered" ? "✅ 已掌握" : "標記已掌握"}</button>
         </div>
       </div></aside>
