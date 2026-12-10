@@ -110,15 +110,15 @@
   .s-cards.big-type .c-line{min-height:5.7em}
 
 
-  /* 第9頁上下小板塊列 */
-  .s-rows{--disp:flex; flex-direction:column; justify-content:flex-start; gap:clamp(8px,1.4vmin,18px)}
-  .rows-wrap{display:flex; flex-direction:column; gap:clamp(8px,1.3vmin,16px); flex:1 1 auto; min-height:0}
-  .row-block{display:grid; grid-template-columns:clamp(120px,16vw,260px) minmax(0,1fr) auto; align-items:center; gap:clamp(12px,2vmin,28px); flex:1 1 0; min-height:0; padding:clamp(6px,1vmin,14px) clamp(14px,2vmin,26px); background:linear-gradient(180deg,var(--bg-2),var(--bg-deep)); border:1px solid var(--border-subtle); border-radius:clamp(12px,1.8vmin,24px)}
-  .row-art{height:100%; min-height:0}
-  .row-art img.art{width:100%; height:100%; display:block; object-fit:contain; border-radius:clamp(8px,1.2vmin,16px)}
-  .row-txt{text-align:left; min-width:0}
-  .row-txt .c-title,.row-txt .c-line{text-align:left}
-  .row-num{font-family:var(--serif); font-weight:600; font-size:clamp(24px,3.6vmin,54px); color:var(--accent); white-space:nowrap}
+  /* 第9頁九宮格：上人物圖，下名字、說明、人數，六格占滿版面 */
+  .s-grid6{--disp:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:auto repeat(2,minmax(0,1fr)); gap:clamp(10px,1.8vmin,26px); align-items:stretch}
+  .s-grid6>.s-title{grid-column:1/-1; text-align:center}
+  .g-card{display:flex; flex-direction:column; align-items:center; text-align:center; gap:clamp(4px,.8vmin,12px); min-height:0; padding:clamp(8px,1.4vmin,20px); background:linear-gradient(180deg,var(--bg-2),var(--bg-deep)); border:1px solid var(--border-subtle); border-radius:clamp(12px,1.8vmin,24px)}
+  .g-card .c-art{flex:1 1 0; min-height:0; width:100%}
+  .g-card .c-art img.art{width:100%; height:100%; display:block; object-fit:contain; border-radius:clamp(8px,1.2vmin,16px)}
+  .s-grid6 .c-title{font-size:clamp(26px,3.8vmin,58px)}
+  .s-grid6 .c-line{font-size:clamp(20px,2.6vmin,40px); line-height:1.35; min-height:2.7em; text-wrap:pretty}
+  .g-num{font-family:var(--serif); font-weight:600; font-size:clamp(24px,3.4vmin,52px); color:var(--accent); margin:0; line-height:1.1; padding:clamp(2px,.5vmin,8px) clamp(14px,2vmin,30px); background:var(--surface-tint); border:1px solid var(--border-subtle); border-radius:999px}
 
   /* 無圖分組大字卡（善用版面空間） */
   .s-cards.big-type .s-card{gap:clamp(12px,2.2vmin,32px); padding:clamp(16px,2.6vmin,40px) clamp(12px,2vmin,28px)}
@@ -438,43 +438,47 @@
 </section>
 
 <!-- ══════════ 9 角色亮相 · 大賽與小熊（3 分） ══════════ -->
-<section class="slide s-rows" data-timer="180">
+<section class="slide s-grid6" data-timer="180">
   <h2 class="s-title sm anim">大賽台前・現場同學・小熊小隊</h2>
-  <div class="rows-wrap">
-    <div class="row-block anim">
-      <div class="row-art"><img class="art" src="assets/art/L4-char-stage-full.webp?v=1" alt="" loading="eager" decoding="async"></div>
-      <div class="row-txt"><h3 class="c-title">主持人甲・乙</h3><p class="c-line">甲公布題目和賽果，乙倒數、請兩隊上菜</p></div>
-      <div class="row-num">2位</div>
+    <div class="g-card anim">
+      <div class="c-art"><img class="art" src="assets/art/L4-char-stage-full.webp?v=1" alt="" loading="eager" decoding="async"></div>
+      <h3 class="c-title">主持人甲・乙</h3>
+      <p class="c-line">甲公布題目和賽果，乙倒數、請兩隊上菜</p>
+      <p class="g-num">2位</p>
     </div>
-    <div class="row-block anim">
-      <div class="row-art"><img class="art" src="assets/art/L4-char-judges-full.webp?v=1" alt="" loading="eager" decoding="async"></div>
-      <div class="row-txt"><h3 class="c-title">評審甲・乙・丙</h3><p class="c-line">各試兩隊的菜，評審丙收齊評分、核對總分</p></div>
-      <div class="row-num">3位</div>
+    <div class="g-card anim">
+      <div class="c-art"><img class="art" src="assets/art/L4-char-judges-full.webp?v=1" alt="" loading="eager" decoding="async"></div>
+      <h3 class="c-title">評審甲・乙・丙</h3>
+      <p class="c-line">各試兩隊的菜，評審丙收齊評分、核對總分</p>
+      <p class="g-num">3位</p>
     </div>
-    <div class="row-block anim">
-      <div class="row-art"><img class="art" src="assets/art/L4-char-classa-full.webp?v=1" alt="" loading="eager" decoding="async"></div>
-      <div class="row-txt"><h3 class="c-title">A 班同學</h3><p class="c-line">替小安打氣，最後為自己說過的話道歉</p></div>
-      <div class="row-num">1位</div>
+    <div class="g-card anim">
+      <div class="c-art"><img class="art" src="assets/art/L4-char-classa-full.webp?v=1" alt="" loading="eager" decoding="async"></div>
+      <h3 class="c-title">A 班同學</h3>
+      <p class="c-line">替小安打氣，最後為自己說過的話道歉</p>
+      <p class="g-num">1位</p>
     </div>
-    <div class="row-block anim">
-      <div class="row-art"><img class="art" src="assets/art/L4-char-classb-full.webp?v=1" alt="" loading="eager" decoding="async"></div>
-      <div class="row-txt"><h3 class="c-title">B 班同學</h3><p class="c-line">偷拍了秘方，後來在全校群承認並道歉</p></div>
-      <div class="row-num">1位</div>
+    <div class="g-card anim">
+      <div class="c-art"><img class="art" src="assets/art/L4-char-classb-full.webp?v=1" alt="" loading="eager" decoding="async"></div>
+      <h3 class="c-title">B 班同學</h3>
+      <p class="c-line">偷拍了秘方，後來在全校群承認並道歉</p>
+      <p class="g-num">1位</p>
     </div>
-    <div class="row-block anim">
-      <div class="row-art"><img class="art" src="assets/art/L4-char-photo-full.webp?v=1" alt="" loading="eager" decoding="async"></div>
-      <div class="row-txt"><h3 class="c-title">攝影師</h3><p class="c-line">校園小記者，結尾招呼大家看鏡頭</p></div>
-      <div class="row-num">1位</div>
+    <div class="g-card anim">
+      <div class="c-art"><img class="art" src="assets/art/L4-char-photo-full.webp?v=1" alt="" loading="eager" decoding="async"></div>
+      <h3 class="c-title">攝影師</h3>
+      <p class="c-line">校園小記者，結尾招呼大家看鏡頭</p>
+      <p class="g-num">1位</p>
     </div>
-    <div class="row-block anim">
-      <div class="row-art"><img class="art" src="assets/art/L3-p08b.webp?v=1" alt="" loading="eager" decoding="async"></div>
-      <div class="row-txt"><h3 class="c-title">小熊小隊</h3><p class="c-line">小熊帶隊，隊員一、二、三在全場定格後上場，講完退場</p></div>
-      <div class="row-num">4位</div>
+    <div class="g-card anim">
+      <div class="c-art"><img class="art" src="assets/art/L3-p08b.webp?v=1" alt="" loading="eager" decoding="async"></div>
+      <h3 class="c-title">小熊小隊</h3>
+      <p class="c-line">小熊帶隊，隊員一、二、三在全場定格後上場，講完退場</p>
+      <p class="g-num">4位</p>
     </div>
-  </div>
   <template class="notes">
     <p class="n-h">怎麼講</p>
-    <p>從上到下一行一行介紹：主持人2位、評審3位、A班同學1位、B班同學1位、攝影師1位，合共8人；最後一行是小熊小隊4人。評審乙一聞到香味就忍不住開口，兩位主持人一人一句分著講。</p>
+    <p>由左至右介紹：主持人2位、評審3位、A班同學1位、B班同學1位、攝影師1位，合共8人；右下格是小熊小隊4人。評審乙一聞到香味就忍不住開口，兩位主持人一人一句分著講。</p>
   </template>
 </section>
 
