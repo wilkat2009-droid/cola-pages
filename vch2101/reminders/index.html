@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>學期流程備忘 · VCH2101</title>
+<style>
+:root{--ink:#243247;--blue:#2f6df6;--bg:#f4f7fb;--card:#fff;--line:#e3eaf4;--mut:#7d8aa0;--ok:#2f9e6e;--warn:#d9822b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 70px}
+h1{font-size:21px;margin-bottom:4px}
+.sub{color:var(--mut);font-size:13px;margin-bottom:16px}
+.bar{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin-bottom:18px;font-size:13.5px}
+.bar b{font-size:15px}
+.track{flex:1;height:9px;background:#e7edf7;border-radius:9px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4b8cf7,#2f9e6e);transition:width .25s}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden;box-shadow:0 1px 4px #2432470a}
+.sh{display:flex;align-items:center;gap:10px;padding:13px 15px;background:linear-gradient(180deg,#fbfdff,#f2f6fc);border-bottom:1px solid var(--line)}
+.sh .n{width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.sh h2{font-size:15.5px;font-weight:800}
+.sh .when{margin-left:auto;font-size:12px;color:var(--mut);white-space:nowrap}
+.stage.urgent .sh{background:linear-gradient(180deg,#fff8ef,#fdf1e2)}
+.stage.urgent .sh .n{background:var(--warn)}
+ul{list-style:none;padding:6px 0}
+li{display:flex;gap:10px;padding:9px 15px;border-bottom:1px dashed #eef2f8;font-size:14px}
+li:last-child{border-bottom:0}
+li input{appearance:none;-webkit-appearance:none;width:19px;height:19px;flex:0 0 19px;margin-top:2px;border:2px solid #c3cede;border-radius:6px;cursor:pointer;position:relative;background:#fff}
+li input:checked{background:var(--ok);border-color:var(--ok)}
+li input:checked::after{content:"";position:absolute;left:5px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+li span{flex:1}
+li input:checked + span{color:#9aa7ba;text-decoration:line-through}
+li small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+h3{font-size:15px;margin:22px 0 8px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line);font-size:13.5px}
+th{background:var(--ink);color:#fff;padding:8px 10px;text-align:left;font-weight:800;font-size:12.5px}
+td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.k{font-weight:800;white-space:nowrap;width:120px}
+.note{font-size:12.5px;color:var(--mut);margin-top:6px}
+.foot{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+a.btn,button.btn{display:inline-block;padding:10px 16px;border-radius:11px;border:1px solid #cdd9ea;background:#fff;color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
+a.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+@media(max-width:620px){
+ .wrap{padding:14px 10px 60px}
+ h1{font-size:19px}
+ li{font-size:13.5px;padding:9px 12px}
+ .sh{padding:11px 12px}
+ .sh .when{display:none}
+ td.k{width:auto;white-space:normal}
+}
+@media print{
+ body{background:#fff}
+ .bar,.foot{display:none}
+ .stage{break-inside:avoid;box-shadow:none}
+}
+</style></head><body><div class="wrap">
+
+<h1>🗓 學期流程備忘</h1>
+<div class="sub">VCH2101 · 杜老師自己看的清單 · 打勾的狀態存在這台手機／電腦裡</div>
+
+<div class="bar"><b id="pg">0 / 0</b><div class="track"><i id="pb"></i></div></div>
+
+<div class="stage urgent">
+ <div class="sh"><div class="n">1</div><h2>開學前：教材與課堂節奏先備好</h2><div class="when">假期內</div></div>
+ <ul>
+  <li><input type="checkbox" data-k="p1"><span>每節課的教材齊備，該上網頁的都上網頁<small>上課前不需要再翻 OneDrive 找檔案</small></span></li>
+  <li><input type="checkbox" data-k="p2"><span>每一節課都排好「開胃菜」＋「離堂小複習」<small>一前一後，兩者形式不可以一樣</small></span></li>
+  <li><input type="checkbox" data-k="p3"><span>這一循環的開胃菜／小複習招式先列成輪換表<small>見下面「板斧輪換」，同一招不要連續兩週用</small></span></li>
+ </ul>
+</div>
+
+<div class="stage">
+ <div class="sh"><div class="n">2</div><h2>開學第一週：先拿到全班聯絡名單</h2><div class="when">第一、二堂</div></div>
+ <ul>
+  <li><input type="checkbox" data-k="w1"><span>取得全班中文姓名、學號、班別、聯絡電話<small>VTC 出席率報表下半段有 Contact No.；名冊見 Student lists</small></span></li>
+  <li><input type="checkbox" data-k="w2"><span>存成 Excel 放手機，隨時打得開<small>不能等到有人曠課才去找號碼</small></span></li>
+  <li><input type="checkbox" data-k="w3"><span>開一份「缺席／欠交跟進記錄」<small>日期、姓名、我做了什麼、對方回應</small></span></li>
+ </ul>
+</div>
+
+<div class="stage">
+ <div class="sh"><div class="n">3</div><h2>每一節課：開胃菜 → 正課 → 小複習</h2><div class="when">每週</div></div>
+ <ul>
+  <li><input type="checkbox" data-k="e1"><span>開胃菜形式 ≠ 上一次用過的形式<small>上次一式一樣用 Kahoot，玩到第二次第三次學生就厭，大孩子索性不動</small></span></li>
+  <li><input type="checkbox" data-k="e2"><span>離堂小複習的形式 ≠ 當日開胃菜的形式<small>前後一夾，兩邊都換</small></span></li>
+  <li><input type="checkbox" data-k="e3"><span>有學生沒來／沒交功課，當日或次日就已經聯絡過<small>電話或 WhatsApp，一句提醒就夠，不要等到學期末</small></span></li>
+  <li><input type="checkbox" data-k="e4"><span>不守紀律的學生：當日記下我怎樣幫他<small>這一欄日後要交得出</small></span></li>
+ </ul>
+</div>
+
+<div class="stage">
+ <div class="sh"><div class="n">4</div><h2>學期中：開始盯住容易不合格的人</h2><div class="when">期中前後</div></div>
+ <ul>
+  <li><input type="checkbox" data-k="m1"><span>按出席率與功課，圈出高危名單<small>出席率低於八成、欠交兩次以上的先算</small></span></li>
+  <li><input type="checkbox" data-k="m2"><span>逐個寫下他缺席／不合格的原因，以及我做過什麼<small>最後要交代「他為什麼沒有出現」，不能臨尾才補寫</small></span></li>
+  <li><input type="checkbox" data-k="m3"><span>約談或致電，記錄日期與結果</span></li>
+ </ul>
+</div>
+
+<div class="stage urgent">
+ <div class="sh"><div class="n">5</div><h2>考前兩三週：複習力度加大</h2><div class="when">期中考／期末考前</div></div>
+ <ul>
+  <li><input type="checkbox" data-k="x1"><span>這一間學校只看兩件事：出席率、考試成績<small>兩樣都要在考前拉起來</small></span></li>
+  <li><input type="checkbox" data-k="x2"><span>把常錯題型重新編成操練，不只做一次<small>兩輪摸底：先猜、講正解、同題再考一次</small></span></li>
+  <li><input type="checkbox" data-k="x3"><span>出席率不足的，考前先提醒他補時數<small>不要等到成績出來才發現不能考</small></span></li>
+ </ul>
+</div>
+
+<div class="stage">
+ <div class="sh"><div class="n">6</div><h2>學期末：補出席率、登分</h2><div class="when">最後兩三週</div></div>
+ <ul>
+  <li><input type="checkbox" data-k="f1"><span>準備補課工作紙<small>讓時數不足的學生做工作紙補回，不是白坐</small></span></li>
+  <li><input type="checkbox" data-k="f2"><span>安排補課／補做時間，逐個約實</span></li>
+  <li><input type="checkbox" data-k="f3"><span>登分：TA、IA、網上評核、PBL、溝通，全部入表</span></li>
+  <li><input type="checkbox" data-k="f4"><span>更新出席率，確認系統上的數字與自己的記錄一致</span></li>
+  <li><input type="checkbox" data-k="f5"><span>把「幫助記錄」與「不合格原因」整理好交上去</span></li>
+ </ul>
+</div>
+
+<h3>🧰 板斧輪換（開胃菜 ↔ 小複習）</h3>
+<table>
+<thead><tr><th style="width:96px">類型</th><th>開胃菜可以這樣</th><th>離堂小複習可以這樣</th></tr></thead>
+<tbody>
+<tr><td class="k">搶答型</td><td>Kahoot 十題（一循環最多用一次）</td><td>口頭快問快答，我報題、他們舉手</td></tr>
+<tr><td class="k">書寫型</td><td>一分鐘寫：寫出三個今天會用到的詞</td><td>離堂小卡：一句話總結今天學到的</td></tr>
+<tr><td class="k">看圖型</td><td>一張圖猜情境，兩個版本哪個對</td><td>找出圖裏錯的字／錯的說法</td></tr>
+<tr><td class="k">排序型</td><td>把對話卡排回正確次序</td><td>把今天六個步驟排一次</td></tr>
+<tr><td class="k">配對型</td><td>詞語與意思連線</td><td>慣用語配情境，兩人一組互相考</td></tr>
+<tr><td class="k">角色型</td><td>二人一組，一分鐘演一個情境</td><td>抽一組出來示範，全班給一句評語</td></tr>
+<tr><td class="k">投票型</td><td>舉手投票：這句話在職場能不能說</td><td>再投一次，看有沒有改觀</td></tr>
+<tr><td class="k">找錯型</td><td>黑板上一段話，找出簡繁混用</td><td>自己寫的句子交換挑錯</td></tr>
+</tbody>
+</table>
+<div class="note">原則：同一個循環裏，開胃菜與小複習各走不同類型；連續兩週不要用同一招。大孩子不哄、不求熱鬧，改成「要動手、要講一句」的短任務，比遊戲有效。</div>
+
+<div class="foot">
+ <button class="btn" id="reset">重設所有打勾</button>
+ <a class="btn dark" href="https://wilkat2009-droid.github.io/cola-pages/vch2101/index.html">← 回大入口</a>
+</div>
+
+<script>
+(function(){
+ var KEY='vch2101-reminders-v1';
+ var boxes=[].slice.call(document.querySelectorAll('li input[data-k]'));
+ function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+ function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+ var st=load();
+ boxes.forEach(function(b){ if(st[b.dataset.k]) b.checked=true; b.addEventListener('change',function(){var o=load();o[b.dataset.k]=b.checked;save(o);paint()}) });
+ function paint(){
+  var done=boxes.filter(function(b){return b.checked}).length;
+  document.getElementById('pg').textContent=done+' / '+boxes.length;
+  document.getElementById('pb').style.width=(boxes.length?done/boxes.length*100:0)+'%';
+ }
+ paint();
+ document.getElementById('reset').addEventListener('click',function(){
+  if(!confirm('清掉所有打勾？')) return;
+  boxes.forEach(function(b){b.checked=false}); save({}); paint();
+ });
+})();
+</script>
+</div></body></html>
