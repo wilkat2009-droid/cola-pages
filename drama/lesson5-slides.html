@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2316202c'/%3E%3Cg stroke='%23e0b25c' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 20h56v34a28 28 0 0 1-56 0z'/%3E%3Cpath d='M40 58a13 13 0 0 0 20 0'/%3E%3C/g%3E%3Ccircle cx='39' cy='37' r='4' fill='%23e0b25c'/%3E%3Ccircle cx='61' cy='37' r='4' fill='%23e0b25c'/%3E%3C/svg%3E">
+<title>第五節課 · 台詞與聲音《我們家的味道》</title>
+<style>
+  :root{
+    /* Primitive tokens */
+    --bg:#0d131c; --bg-2:#16202c; --bg-deep:#121a24; --bg-overlay:rgba(5,8,12,.94);
+    --cream:#f6f1e7; --cream-dim:rgba(246,241,231,.72); --cream-faint:rgba(246,241,231,.42);
+    --border-subtle:rgba(246,241,231,.14); --surface-tint:rgba(246,241,231,.06);
+    --gold:#e0b25c; --gold-hover:#ecc474; --ink-on-gold:#1c1204;
+    --terra:#d8674a; --teal:#43a89f;
+    --k-red:#e21b3c; --k-blue:#1368ce; --k-yellow:#d89e00; --k-green:#26890c;
+
+    /* Semantic stage tokens (warm theatrical amber + jade teal, no AI purple glow) */
+    --accent:var(--gold);
+    --accent-secondary:var(--teal);
+    --accent-alert:var(--terra);
+
+    --serif:"Songti TC","Noto Serif TC","Source Han Serif TC","PingFang TC",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;overflow:hidden}
+  body{
+    background:
+      radial-gradient(1100px 620px at 84% -12%, rgba(224,178,92,.15), transparent 62%),
+      radial-gradient(900px 560px at 6% 110%, rgba(67,168,159,.11), transparent 62%),
+      var(--bg);
+    color:var(--cream);
+    font-family:var(--sans);
+    font-size:clamp(24px,3vmin,46px);
+    line-height:1.42;
+    letter-spacing:.01em;
+  }
+  .deck{position:fixed;inset:0}
+
+  /* ---------- 每頁骨架 ---------- */
+  .slide{
+    position:absolute; inset:0; display:none;
+    padding:clamp(12px,2.2vmin,30px) clamp(16px,3vmin,48px);
+    padding-bottom:clamp(16px,2.8vmin,38px);
+    overflow:hidden; gap:clamp(8px,1.6vmin,24px);
+  }
+  .slide.active{display:var(--disp,flex)}
+
+  .s-title{
+    font-family:var(--serif); font-weight:600;
+    font-size:min(clamp(52px,9.2vmin,156px),92vw); line-height:1.08; margin:0;
+  }
+  .s-title.sm{font-size:min(clamp(38px,6.4vmin,98px),92vw)}
+  .s-kicker{font-size:clamp(24px,3.2vmin,48px); color:var(--accent-secondary); letter-spacing:.18em; margin:0}
+  b.hi{color:var(--accent); font-weight:inherit}
+  b.tl{color:var(--accent-secondary); font-weight:inherit}
+
+  /* ---------- 進場動效 ---------- */
+  .anim{opacity:0}
+  .slide.play .anim{animation:rise .56s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* ---------- 封面 ---------- */
+  .s-cover{--disp:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:clamp(6px,1.4vmin,20px)}
+  .cover-sub{font-family:var(--serif); font-size:clamp(26px,3.8vmin,58px); letter-spacing:.26em; color:var(--accent); margin:0}
+  .cover-title{font-family:var(--serif); font-weight:600; font-size:min(clamp(56px,12vmin,208px),92vw); line-height:1.06; margin:0}
+  .cover-art{flex:1 1 0; min-height:0; width:min(100%,1240px)}
+  .cover-art img.art{width:100%; height:100%; display:block; object-fit:contain; border-radius:clamp(12px,1.8vmin,24px)}
+
+  /* ---------- 活動頁 ---------- */
+  .s-activity{--disp:flex; flex-direction:column; gap:clamp(8px,1.6vmin,24px)}
+  .act-head{display:flex; align-items:baseline; justify-content:space-between; gap:clamp(12px,2vmin,34px)}
+  .act-name{font-family:var(--serif); font-weight:600; font-size:min(clamp(44px,7.6vmin,122px),92vw); line-height:1.06; margin:0}
+  .act-min{font-family:var(--serif); font-size:clamp(28px,4.4vmin,70px); color:var(--accent); flex:none; margin:0}
+  .act-body{display:grid; grid-template-columns:minmax(0,.96fr) minmax(0,1.08fr); gap:clamp(14px,2.8vmin,50px); flex:1 1 auto; min-height:0; align-items:center}
+  .act-stack{display:flex; flex-direction:column; justify-content:center; gap:clamp(12px,2.2vmin,32px); min-height:0}
+  .act-line{font-family:var(--serif); font-size:min(clamp(36px,6vmin,100px),92vw); line-height:1.24; margin:0}
+  .act-pill{
+    font-family:var(--serif); font-weight:600; font-size:min(clamp(30px,5vmin,80px),92vw); line-height:1.22;
+    margin:0; padding:clamp(10px,1.6vmin,22px) clamp(14px,2.2vmin,32px);
+    background:var(--surface-tint); border-left:clamp(4px,.7vmin,8px) solid var(--accent);
+    border-radius:0 clamp(10px,1.5vmin,18px) clamp(10px,1.5vmin,18px) 0;
+  }
+  .act-art{display:flex; align-items:center; justify-content:center; min-height:0; height:100%; max-height:76vh; align-self:stretch}
+  .act-art img.art{width:100%; height:100%; display:block; object-fit:contain; border-radius:clamp(12px,1.8vmin,24px)}
+
+  /* ---------- 卡片格 ---------- */
+  .s-cards{--disp:grid; gap:clamp(10px,1.8vmin,26px); grid-template-rows:auto minmax(0,1fr); align-items:stretch}
+  .s-cards.with-foot{grid-template-rows:auto minmax(0,1fr) auto}
+  .s-cards.cols-3{grid-template-columns:repeat(3,1fr)}
+  .s-cards.cols-4{grid-template-columns:repeat(4,1fr)}
+  .s-cards>.s-title, .s-cards>.cards-foot{grid-column:1/-1; text-align:center}
+  .cards-foot{font-family:var(--serif); font-weight:600; font-size:min(clamp(32px,5vmin,78px),92vw); color:var(--accent); margin:0; line-height:1.18}
+  .s-card{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:clamp(6px,1vmin,14px);
+    min-height:0; padding:clamp(10px,1.6vmin,24px);
+    background:linear-gradient(180deg,var(--bg-2),var(--bg-deep));
+    border:1px solid var(--border-subtle); border-radius:clamp(12px,1.8vmin,24px);
+  }
+  .c-art{flex:1 1 0; min-height:0; width:100%}
+  .c-art img.art{width:100%; height:100%; display:block; object-fit:contain; border-radius:clamp(8px,1.2vmin,16px)}
+  .c-badge{font-family:var(--serif); font-weight:600; font-size:clamp(24px,3.4vmin,52px); color:var(--accent); margin:0}
+  .c-title{font-family:var(--serif); font-weight:600; font-size:clamp(28px,4.2vmin,64px); line-height:1.14; margin:0}
+  .c-line{font-size:clamp(22px,2.9vmin,44px); line-height:1.34; color:var(--cream-dim); margin:0}
+
+  /* 角色卡說明固定兩行高，四張卡的角色名才對得齊 */
+  .s-cards .c-line{min-height:2.6em; text-wrap:pretty}
+  .s-cards.big-type .c-line{min-height:5.7em}
+
+
+  /* 第9頁九宮格：上人物圖，下名字、說明、人數，六格占滿版面 */
+  .s-grid6{--disp:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:auto repeat(2,minmax(0,1fr)); gap:clamp(10px,1.8vmin,26px); align-items:stretch}
+  .s-grid6>.s-title{grid-column:1/-1; text-align:center}
+  .g-card{display:flex; flex-direction:column; align-items:center; text-align:center; gap:clamp(4px,.8vmin,12px); min-height:0; padding:clamp(8px,1.4vmin,20px); background:linear-gradient(180deg,var(--bg-2),var(--bg-deep)); border:1px solid var(--border-subtle); border-radius:clamp(12px,1.8vmin,24px)}
+  .g-card .c-art{flex:1 1 0; min-height:0; width:100%}
+  .g-card .c-art img.art{width:100%; height:100%; display:block; object-fit:contain; border-radius:clamp(8px,1.2vmin,16px)}
+  .s-grid6 .c-title{font-size:clamp(26px,3.8vmin,58px)}
+  .s-grid6 .c-line{font-size:clamp(20px,2.6vmin,40px); line-height:1.35; min-height:2.7em; text-wrap:pretty}
+  .g-num{font-family:var(--serif); font-weight:600; font-size:clamp(24px,3.4vmin,52px); color:var(--accent); margin:0; line-height:1.1; padding:clamp(2px,.5vmin,8px) clamp(14px,2vmin,30px); background:var(--surface-tint); border:1px solid var(--border-subtle); border-radius:999px}
+
+  /* 無圖分組大字卡（善用版面空間） */
+  .s-cards.big-type .s-card{gap:clamp(12px,2.2vmin,32px); padding:clamp(16px,2.6vmin,40px) clamp(12px,2vmin,28px)}
+  .s-cards.big-type .c-badge{font-size:clamp(48px,8.8vmin,136px); line-height:1; color:var(--accent)}
+  .s-cards.big-type .c-title{font-size:clamp(32px,4.8vmin,74px); color:var(--cream)}
+  .s-cards.big-type .c-line{font-size:clamp(24px,3.6vmin,54px); line-height:1.42; color:var(--cream-dim)}
+
+  /* ---------- 步驟卡 ---------- */
+  .s-steps{--disp:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:auto minmax(0,1fr); gap:clamp(12px,2.2vmin,36px); align-items:stretch}
+  .s-steps>.s-title{grid-column:1/-1; text-align:center}
+  .step{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:clamp(10px,2vmin,28px);
+    min-height:0; padding:clamp(14px,2.4vmin,38px);
+    background:linear-gradient(180deg,var(--bg-2),var(--bg-deep));
+    border:1px solid var(--border-subtle); border-radius:clamp(12px,1.8vmin,24px);
+  }
+  .step-num{font-family:var(--serif); font-weight:600; font-size:clamp(60px,12vmin,180px); line-height:1; color:var(--accent)}
+  .step-txt{font-family:var(--serif); font-weight:600; font-size:clamp(30px,4.8vmin,74px); line-height:1.24; margin:0; color:var(--cream)}
+
+  /* ---------- 左文右圖 ---------- */
+  .s-split{--disp:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.08fr); gap:clamp(16px,3.2vmin,54px); align-items:stretch}
+  .split-text{display:flex; flex-direction:column; justify-content:center; gap:clamp(10px,1.8vmin,28px); min-height:0}
+  .split-art{display:flex; align-items:center; justify-content:center; min-height:0; height:100%; align-self:stretch}
+  .split-art img.art{width:100%; height:100%; display:block; object-fit:contain; border-radius:clamp(12px,1.8vmin,24px)}
+  .split-line{font-size:min(clamp(26px,4.8vmin,74px),92vw); line-height:1.34; margin:0; color:var(--cream)}
+  .split-line.dim{color:var(--cream-dim); font-size:min(clamp(24px,4.2vmin,64px),92vw)}
+
+  /* ---------- 劇本名場面試讀頁 ---------- */
+  .s-read{--disp:flex; flex-direction:column; justify-content:space-between; gap:clamp(8px,1.4vmin,18px)}
+  .read-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; border-bottom:2px solid var(--border-subtle); padding-bottom:clamp(6px,1vmin,14px)}
+  .read-tag{font-family:var(--serif); font-size:clamp(22px,3.2vmin,48px); color:var(--accent-secondary); margin:0}
+  .read-lines{display:flex; flex-direction:column; justify-content:center; gap:clamp(7px,1.3vmin,18px); flex:1 1 auto; min-height:0}
+  .r-row{
+    display:grid; grid-template-columns:clamp(110px,17vw,256px) minmax(0,1fr); gap:clamp(10px,1.8vmin,28px);
+    align-items:baseline; padding:clamp(6px,1vmin,14px) clamp(12px,2vmin,28px);
+    background:var(--surface-tint); border-radius:clamp(10px,1.4vmin,18px);
+  }
+  .r-who{font-family:var(--serif); font-weight:600; font-size:min(clamp(23px,3.8vmin,56px),92vw); color:var(--accent); line-height:1.2}
+  .r-say{font-size:min(clamp(23px,3.8vmin,56px),92vw); line-height:1.28; margin:0; color:var(--cream)}
+  .r-emo{color:var(--cream-dim); font-size:.86em; margin-right:.25em}
+
+  @media (max-width:1100px){
+    .s-split .s-title{font-size:min(clamp(34px,6.2vmin,94px),92vw)}
+    .s-split .split-line{font-size:min(clamp(22px,4vmin,60px),92vw)}
+    .s-split .split-line.dim{font-size:min(clamp(20px,3.6vmin,54px),92vw)}
+    .r-who, .r-say{font-size:min(clamp(19px,3.3vmin,48px),92vw)}
+    .s-cards.big-type .c-badge{font-size:clamp(38px,7.2vmin,96px)}
+    .s-cards.big-type .c-title{font-size:clamp(26px,4vmin,56px)}
+    .s-cards.big-type .c-line{font-size:clamp(20px,3vmin,42px)}
+  }
+
+  /* ---------- 外部連結按鈕 ---------- */
+  .lnk{
+    display:inline-flex; align-items:center; gap:clamp(8px,1.2vmin,16px); align-self:flex-start;
+    margin-top:clamp(6px,1.4vmin,20px); padding:clamp(10px,1.8vmin,26px) clamp(18px,2.8vmin,44px);
+    font-family:var(--serif); font-weight:600; font-size:clamp(22px,3.4vmin,54px); line-height:1.1;
+    color:var(--ink-on-gold); background:var(--accent); border-radius:999px; text-decoration:none;
+    box-shadow:0 6px 24px rgba(224,178,92,.32);
+  }
+  .lnk:hover{background:var(--gold-hover)}
+
+  /* ---------- 問答頁 ---------- */
+  .s-quiz{--disp:flex; flex-direction:column; gap:clamp(8px,1.5vmin,22px)}
+  .quiz-q{font-family:var(--serif); font-weight:600; font-size:min(clamp(36px,5.6vmin,86px),92vw); line-height:1.18; margin:0}
+  .quiz-qbar{height:clamp(8px,1.3vmin,15px); border-radius:999px; background:rgba(246,241,231,.10); overflow:hidden; margin-top:clamp(6px,1.2vmin,14px)}
+  .quiz-qbar>i{display:block; height:100%; width:100%; border-radius:999px; background:linear-gradient(90deg,var(--accent),var(--accent-alert))}
+  .quiz-grid{display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:clamp(10px,1.7vmin,26px); flex:1 1 auto; min-height:0}
+  .quiz-opt{
+    display:flex; align-items:center; gap:clamp(8px,1.5vmin,22px);
+    border:none; cursor:pointer; text-align:left; color:#fff;
+    font-family:var(--sans); font-weight:700; font-size:clamp(26px,3.9vmin,60px); line-height:1.22;
+    padding:clamp(10px,2vmin,28px) clamp(14px,2.4vmin,34px);
+    border-radius:clamp(12px,1.8vmin,22px);
+    transition:opacity .25s ease, transform .15s ease, box-shadow .25s ease, filter .25s ease;
+  }
+  .quiz-opt:hover{transform:translateY(-2px)}
+  .quiz-opt .shp{flex:none; opacity:.92; font-size:1.1em}
+  .quiz-opt.k-red{background:var(--k-red)}
+  .quiz-opt.k-blue{background:var(--k-blue)}
+  .quiz-opt.k-yellow{background:var(--k-yellow)}
+  .quiz-opt.k-green{background:var(--k-green)}
+  .s-quiz.revealed .quiz-opt{opacity:.3}
+  .s-quiz.revealed .quiz-opt.right{
+    opacity:1; transform:scale(1.02);
+    box-shadow:inset 0 0 0 clamp(3px,.6vmin,7px) #fff, 0 0 clamp(18px,3.6vmin,48px) rgba(255,255,255,.28);
+  }
+  .s-quiz.revealed .quiz-opt.picked.wrong{opacity:.72; filter:grayscale(.55)}
+  .quiz-fb{
+    min-height:1.35em; margin:0; font-family:var(--serif);
+    font-size:clamp(20px,2.6vmin,42px); line-height:1.3; color:var(--accent);
+    opacity:0; transition:opacity .3s ease;
+  }
+  .s-quiz.revealed .quiz-fb{opacity:1}
+
+  /* ---------- 收尾 ---------- */
+  .s-end{--disp:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:clamp(8px,1.6vmin,24px)}
+  .end-next{font-size:clamp(26px,3.6vmin,56px); letter-spacing:.18em; color:var(--cream-dim); margin:0}
+  .end-title{font-family:var(--serif); font-weight:600; font-size:min(clamp(50px,10vmin,162px),92vw); line-height:1.08; margin:0}
+  .end-art{flex:1 1 0; min-height:0; width:min(100%,1200px)}
+  .end-art img.art{width:100%; height:100%; display:block; object-fit:contain; border-radius:clamp(12px,1.8vmin,24px)}
+
+  /* ---------- 頁碼 / 進度條 / 浮層 ---------- */
+  .pageno{
+    position:fixed; right:clamp(10px,1.4vmin,20px); bottom:clamp(8px,1.1vmin,15px);
+    font-size:clamp(11px,1.35vmin,17px); color:var(--cream-faint);
+    font-variant-numeric:tabular-nums; z-index:60; pointer-events:none;
+  }
+  .progress{position:fixed; left:0; right:0; bottom:0; height:3px; background:rgba(246,241,231,.10); z-index:60}
+  .progress>i{display:block; height:100%; background:linear-gradient(90deg,var(--accent),var(--accent-alert)); transform-origin:left; transform:scaleX(0); transition:transform .35s ease}
+
+  .overlay{position:fixed; inset:0; z-index:80; background:var(--bg-overlay)}
+  .overlay[hidden]{display:none}
+  #timerOverlay{display:flex}
+  #timerOverlay[hidden]{display:none}
+  .timer-inner{margin:auto; display:flex; flex-direction:column; align-items:center; gap:clamp(14px,3vmin,44px); text-align:center}
+  .timer-clock{font-family:var(--serif); font-weight:600; font-size:clamp(120px,26vmin,340px); line-height:1; font-variant-numeric:tabular-nums}
+  .timer-clock.zero{color:var(--accent-alert)}
+  .pill{
+    cursor:pointer; font-family:var(--sans); font-weight:600; color:var(--cream);
+    font-size:clamp(16px,1.9vmin,28px);
+    padding:clamp(8px,1.4vmin,18px) clamp(20px,2.8vmin,48px);
+    border-radius:999px; border:1px solid rgba(246,241,231,.3); background:rgba(246,241,231,.08);
+    transition:background .15s ease;
+  }
+  .pill:hover{background:rgba(246,241,231,.18)}
+  .timer-btns{display:flex; flex-wrap:wrap; gap:clamp(8px,1.4vmin,20px); justify-content:center}
+  #tStart{background:var(--accent); color:var(--ink-on-gold); border-color:var(--accent)}
+  #tStart:hover{background:var(--gold-hover)}
+  #notesOverlay{display:block}
+  #notesOverlay[hidden]{display:none}
+  .notes-inner{height:100%; overflow-y:auto; padding:clamp(18px,4vmin,64px); max-width:1500px}
+  .notes-tag{font-family:var(--serif); font-size:clamp(18px,2.2vmin,32px); letter-spacing:.24em; color:var(--accent); margin:0 0 clamp(10px,2vmin,28px)}
+  .notes-body{font-size:clamp(20px,2.6vmin,38px); line-height:1.62}
+  .notes-body p{margin:0 0 .7em}
+  .notes-body .n-h{color:var(--accent); font-family:var(--serif)}
+
+  /* ---------- 咬字卡（4 × 2） ---------- */
+  .s-wordgrid{--disp:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:auto repeat(2,minmax(0,1fr)); gap:clamp(10px,1.8vmin,26px); align-items:stretch}
+  .s-wordgrid>.s-title{grid-column:1/-1; text-align:center}
+  .w-card{display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:clamp(2px,.6vmin,10px); min-height:0; padding:clamp(8px,1.4vmin,20px); background:linear-gradient(180deg,var(--bg-2),var(--bg-deep)); border:1px solid var(--border-subtle); border-radius:clamp(12px,1.8vmin,24px)}
+  .w-py{font-family:var(--serif); font-size:clamp(22px,3.2vmin,52px); color:var(--accent); margin:0; line-height:1.15; letter-spacing:.02em}
+  .w-word{font-family:var(--serif); font-weight:600; font-size:min(clamp(40px,7vmin,112px),20vw); line-height:1.1; margin:0}
+
+  /* ---------- 角色名單（5 × 4） ---------- */
+  .s-rolelist{--disp:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:auto repeat(4,minmax(0,1fr)); gap:clamp(8px,1.4vmin,20px); align-items:stretch}
+  .s-rolelist>.s-title{grid-column:1/-1; text-align:center}
+  .role-chip{display:flex; align-items:center; justify-content:center; text-align:center; min-height:0; padding:clamp(4px,.9vmin,14px); font-family:var(--serif); font-weight:600; font-size:min(clamp(26px,4.2vmin,62px),16vw); line-height:1.16; color:var(--cream); background:linear-gradient(180deg,var(--bg-2),var(--bg-deep)); border:1px solid var(--border-subtle); border-radius:clamp(10px,1.6vmin,22px)}
+  .role-chip.gold{color:var(--ink-on-gold); background:var(--accent); border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- ══════════ 1 封面（1 分） ══════════ -->
+<section class="slide s-cover" data-timer="60">
+  <p class="cover-sub anim">第 5 節 · 台詞與聲音</p>
+  <h1 class="cover-title anim">一句話，三種講法</h1>
+  <div class="cover-art anim">
+    <img class="art" src="assets/art/L4-p01.webp?v=2" alt="" loading="eager" decoding="async" data-art="L4-p01">
+  </div>
+  <template class="notes">
+    <p class="n-h">怎麼講</p>
+    <p>劇本已經定稿交上去了，今天起台詞一個字都不改，我們練的是「怎麼講」這一句。今天練氣、練咬字，最後把同一句話講成三種心情。</p>
+  </template>
+</section>
+
+<!-- ══════════ 2 今天三件事（1 分） ══════════ -->
+<section class="slide s-steps" data-timer="60">
+  <h2 class="s-title sm anim">今天三件事</h2>
+  <div class="step anim"><span class="step-num">1</span><p class="step-txt">一口氣夠長</p></div>
+  <div class="step anim"><span class="step-num">2</span><p class="step-txt">每個字咬得準</p></div>
+  <div class="step anim"><span class="step-num">3</span><p class="step-txt">一句話，三種心情</p></div>
+  <template class="notes">
+    <p class="n-h">怎麼講</p>
+    <p>今天一大半時間練聲音：先練氣，再練最容易唸錯的字，最後同一句話用三種心情講出來。</p>
+  </template>
+</section>
+
+<!-- ══════════ 3 暖場：一口氣數數字（6 分） ══════════ -->
+<section class="slide s-activity" data-timer="360">
+  <div class="act-head anim">
+    <h2 class="act-name">一口氣數數字</h2>
+    <p class="act-min">6 分</p>
+  </div>
+  <div class="act-body">
+    <div class="act-stack">
+      <p class="act-pill anim">吸一口氣</p>
+      <p class="act-pill anim">1、2、3……看誰數得最遠</p>
+      <p class="act-pill anim">再來一次，悄悄聲</p>
+    </div>
+    <div class="act-art anim">
+      <img class="art" src="assets/art/L4-p04a-full.webp?v=2" alt="" loading="eager" decoding="async" data-art="L4-p04a-full">
+    </div>
+  </div>
+  <template class="notes">
+    <p class="n-h">怎麼講</p>
+    <p>全班站在座位前。吸一口氣，然後一口氣數 1、2、3……看誰數得最遠，數到 15 以上就很好，中間不許偷氣。第二次用悄悄聲再數一次，氣要更省。這口氣就是第四頁外婆那句話的底氣。</p>
+  </template>
+</section>
+
+<!-- ══════════ 4 呵氣練習（4 分） ══════════ -->
+<section class="slide s-activity" data-timer="240">
+  <div class="act-head anim">
+    <h2 class="act-name">呵氣</h2>
+    <p class="act-min">4 分</p>
+  </div>
+  <div class="act-body">
+    <div class="act-stack">
+      <p class="act-pill anim">手掌放在嘴前</p>
+      <p class="act-pill anim">呵一口「哈——」</p>
+      <p class="act-pill anim">手心要覺得又長又穩</p>
+      <p class="act-pill anim">外婆：別擔心，功夫都在我三十年的滷裏。</p>
+    </div>
+    <div class="act-art anim">
+      <img class="art" src="assets/art/L4-char-grandma-full.webp?v=2" alt="" loading="eager" decoding="async" data-art="L4-char-grandma-full">
+    </div>
+  </div>
+  <template class="notes">
+    <p class="n-h">怎麼講</p>
+    <p>手掌放嘴前一步，呵一口「哈——」，手心要感到一條又長又穩的暖氣，不是一下子噴完。練五次。然後用這一口氣說外婆這一句，慢慢講，「三十年」三個字要送得出去。</p>
+  </template>
+</section>
+
+<!-- ══════════ 5 咬字：八個詞（8 分） ══════════ -->
+<section class="slide s-wordgrid" data-timer="480">
+  <h2 class="s-title sm anim">咬準這八個詞</h2>
+  <div class="w-card anim"><p class="w-py">lǎo lǔ</p><p class="w-word">老滷</p></div>
+  <div class="w-card anim"><p class="w-py">yóu dòu fu</p><p class="w-word">油豆腐</p></div>
+  <div class="w-card anim"><p class="w-py">cài xīn</p><p class="w-word">菜心</p></div>
+  <div class="w-card anim"><p class="w-py">suàn róng</p><p class="w-word">蒜蓉</p></div>
+  <div class="w-card anim"><p class="w-py">wéi qún</p><p class="w-word">圍裙</p></div>
+  <div class="w-card anim"><p class="w-py">zhǎng sháo</p><p class="w-word">掌勺</p></div>
+  <div class="w-card anim"><p class="w-py">qǐ hòng</p><p class="w-word">起鬨</p></div>
+  <div class="w-card anim"><p class="w-py">píng shěn</p><p class="w-word">評審</p></div>
+  <template class="notes">
+    <p class="n-h">怎麼講</p>
+    <p>先由老師帶讀一次。要盯的幾個地方：滷 lǔ 是舌頭頂上齒齦的邊音；豆腐的「腐」讀輕聲；掌勺的「勺」是翹舌；起鬨的「鬨」讀 hòng；評審兩個字都是翹舌。全班慢讀一次、快讀一次；再請幾位孩子單獨讀。</p>
+  </template>
+</section>
+
+<!-- ══════════ 6 繞口令（5 分） ══════════ -->
+<section class="slide s-activity" data-timer="300">
+  <div class="act-head anim">
+    <h2 class="act-name">繞口令</h2>
+    <p class="act-min">5 分</p>
+  </div>
+  <div class="act-body">
+    <div class="act-stack">
+      <p class="act-pill anim">老滷滷豆腐</p>
+      <p class="act-pill anim">豆腐吸老滷</p>
+      <p class="act-pill anim">滷得夠火候</p>
+      <p class="act-pill anim">一夾還不散</p>
+    </div>
+    <div class="act-art anim">
+      <img class="art" src="assets/art/L3-p08c-full.webp?v=2" alt="" loading="eager" decoding="async" data-art="L3-p08c-full">
+    </div>
+  </div>
+  <template class="notes">
+    <p class="n-h">怎麼講</p>
+    <p>一句一句慢讀三次，再連起來讀；最後加快，看誰又準又清楚。最後一句「一夾還不散」是劇本裡評審甲說的話，讀的時候要想着一雙筷子夾起豆腐。</p>
+  </template>
+</section>
+
+<!-- ══════════ 7 快讀 · 慢讀 · 停頓（8 分） ══════════ -->
+<section class="slide s-activity" data-timer="480">
+  <div class="act-head anim">
+    <h2 class="act-name">快讀 · 慢讀 · 停頓</h2>
+    <p class="act-min">8 分</p>
+  </div>
+  <div class="act-body">
+    <div class="act-stack">
+      <p class="act-line anim">老滷我帶來了。這是我家的祖傳祕方，雞翅下鍋後怎麼用火，我都寫在這兒了，你看一眼。</p>
+      <p class="act-pill anim">在「老滷我帶來了。」後面停一拍</p>
+      <p class="act-pill anim">那一拍，全場就靜下來</p>
+    </div>
+    <div class="act-art anim">
+      <img class="art" src="assets/art/L4-p14.webp?v=2" alt="" loading="eager" decoding="async" data-art="L4-p14">
+    </div>
+  </div>
+  <template class="notes">
+    <p class="n-h">怎麼講</p>
+    <p>這是外婆第二場的話。先用快的唸一遍，再用慢唸一遍，聽聽差別在哪。第三次在「老滷我帶來了。」之後停一拍，看着手上的紙再往下講。停的那一拍不是忘記，是讓全班看那張紙。</p>
+  </template>
+</section>
+
+<!-- ══════════ 8 同一句話，三種語氣（10 分） ══════════ -->
+<section class="slide s-activity" data-timer="600">
+  <div class="act-head anim">
+    <h2 class="act-name">同一句話，三種語氣</h2>
+    <p class="act-min">10 分</p>
+  </div>
+  <div class="act-body">
+    <div class="act-stack">
+      <p class="act-line anim">你天天做飯，有沒有本事今天拿個冠軍回來？</p>
+      <p class="act-pill anim">① 看不起</p>
+      <p class="act-pill anim">② 心裏盼着</p>
+      <p class="act-pill anim">③ 半信半疑</p>
+    </div>
+    <div class="act-art anim">
+      <img class="art" src="assets/art/L4-char-mingba-full.webp?v=2" alt="" loading="eager" decoding="async" data-art="L4-char-mingba-full">
+    </div>
+  </div>
+  <template class="notes">
+    <p class="n-h">怎麼講</p>
+    <p>這是明爸第一場、擋開小明的手之後說的話。同一句講三次：先冷笑看不起；再講一次，心裏其實盼着兒子贏；第三次半信半疑。講給旁邊的同學聽，請他猜是哪一種。全班一起講一次，再請幾位孩子單獨講。</p>
+  </template>
+</section>
+
+<!-- ══════════ 9 公布角色（4 分） ══════════ -->
+<section class="slide s-rolelist" data-timer="240">
+  <h2 class="s-title sm anim">你的角色</h2>
+  <div class="role-chip anim">小安</div>
+  <div class="role-chip anim">安爸</div>
+  <div class="role-chip anim">安媽</div>
+  <div class="role-chip anim">外婆</div>
+  <div class="role-chip anim">小明</div>
+  <div class="role-chip anim">明爸</div>
+  <div class="role-chip anim">軍師甲</div>
+  <div class="role-chip anim">軍師乙</div>
+  <div class="role-chip anim">小熊</div>
+  <div class="role-chip anim">隊員一</div>
+  <div class="role-chip anim">隊員二</div>
+  <div class="role-chip anim">隊員三</div>
+  <div class="role-chip anim">主持人甲</div>
+  <div class="role-chip anim">主持人乙</div>
+  <div class="role-chip anim">評審甲</div>
+  <div class="role-chip anim">評審乙</div>
+  <div class="role-chip anim">評審丙</div>
+  <div class="role-chip anim">A 班同學</div>
+  <div class="role-chip anim">B 班同學</div>
+  <div class="role-chip anim">攝影師</div>
+  <template class="notes">
+    <p class="n-h">怎麼講</p>
+    <p>按你手上的名單念出分配。念到名字的孩子站起來答「到」，大聲說一句「我是×××」。二十個角色，個個有台詞、個個要上台。</p>
+  </template>
+</section>
+
+<!-- ══════════ 10 拿到角色，先做三件事（2 分） ══════════ -->
+<section class="slide s-steps" data-timer="120">
+  <h2 class="s-title sm anim">拿到角色，先做三件事</h2>
+  <div class="step anim"><span class="step-num">1</span><p class="step-txt">圈出自己的台詞</p></div>
+  <div class="step anim"><span class="step-num">2</span><p class="step-txt">數一數自己有幾句</p></div>
+  <div class="step anim"><span class="step-num">3</span><p class="step-txt">挑出最重要的三句</p></div>
+  <template class="notes">
+    <p class="n-h">怎麼講</p>
+    <p>每人拿一份劇本，用鉛筆圈自己的台詞，數字句。台詞少的人也有一兩句，最多的是小安和小明。圈好之後，每人挑三句自己最想講好的。</p>
+  </template>
+</section>
+
+<!-- ══════════ 11 輪流唸你最重要的三句（12 分） ══════════ -->
+<section class="slide s-activity" data-timer="720">
+  <div class="act-head anim">
+    <h2 class="act-name">輪流唸你最重要的三句</h2>
+    <p class="act-min">12 分</p>
+  </div>
+  <div class="act-body">
+    <div class="act-stack">
+      <p class="act-pill anim">站起來</p>
+      <p class="act-pill anim">聲音送到最後一排</p>
+      <p class="act-pill anim">抬起頭，眼睛看着最後排的同學</p>
+    </div>
+    <div class="act-art anim">
+      <img class="art" src="assets/art/L4-p17.webp?v=2" alt="" loading="eager" decoding="async" data-art="L4-p17">
+    </div>
+  </div>
+  <template class="notes">
+    <p class="n-h">怎麼帶</p>
+    <p>由 1 號到 20 號，每人站起來唸自己挑的三句。唸完你只回一句：聽見了，或者再來一次、大聲一點。台下同學留心聽，唸完拍一下手。你在名單上記下要單獨再練的孩子。</p>
+  </template>
+</section>
+
+<!-- ══════════ 12 快問快答 1（1 分） ══════════ -->
+<section class="slide s-quiz" data-timer="60">
+  <div class="anim">
+    <h2 class="quiz-q">這是誰說的？<br>「我剛才就放在這兒啊，怎麼不見了？」</h2>
+    <div class="quiz-qbar"><i></i></div>
+  </div>
+  <div class="quiz-grid">
+    <button class="quiz-opt k-red anim" data-ok="0"><span class="shp">▲</span><span>小安</span></button>
+    <button class="quiz-opt k-blue anim" data-ok="1"><span class="shp">◆</span><span>外婆</span></button>
+    <button class="quiz-opt k-yellow anim" data-ok="0"><span class="shp">●</span><span>安媽</span></button>
+    <button class="quiz-opt k-green anim" data-ok="0"><span class="shp">■</span><span>明爸</span></button>
+  </div>
+  <p class="quiz-fb anim" data-ok="對，是外婆找不到老滷那一句。" data-no="想想誰彎下腰往桌底找老滷。"></p>
+  <template class="notes">
+    <p class="n-h">怎麼帶</p>
+    <p>零設備口頭搶答或舉手選形狀，再點選項揭曉答案。</p>
+  </template>
+</section>
+
+<!-- ══════════ 13 快問快答 2（1 分） ══════════ -->
+<section class="slide s-quiz" data-timer="60">
+  <div class="anim">
+    <h2 class="quiz-q">這是誰說的？<br>「沒了這個祕密武器，他們甚麼都做不成啦！」</h2>
+    <div class="quiz-qbar"><i></i></div>
+  </div>
+  <div class="quiz-grid">
+    <button class="quiz-opt k-red anim" data-ok="0"><span class="shp">▲</span><span>軍師甲</span></button>
+    <button class="quiz-opt k-blue anim" data-ok="1"><span class="shp">◆</span><span>小明</span></button>
+    <button class="quiz-opt k-yellow anim" data-ok="0"><span class="shp">●</span><span>軍師乙</span></button>
+    <button class="quiz-opt k-green anim" data-ok="0"><span class="shp">■</span><span>明爸</span></button>
+  </div>
+  <p class="quiz-fb anim" data-ok="對，是小明接過老滷罐那一句。" data-no="想想誰把老滷罐往身後一藏。"></p>
+  <template class="notes">
+    <p class="n-h">怎麼帶</p>
+    <p>全班舉手作答，再點選項揭曉。可以追問：這罐老滷是誰拿的？</p>
+  </template>
+</section>
+
+<!-- ══════════ 14 快問快答 3（1 分） ══════════ -->
+<section class="slide s-quiz" data-timer="60">
+  <div class="anim">
+    <h2 class="quiz-q">這是誰說的？<br>「哎吔，鹹到要搵水飲！」</h2>
+    <div class="quiz-qbar"><i></i></div>
+  </div>
+  <div class="quiz-grid">
+    <button class="quiz-opt k-red anim" data-ok="0"><span class="shp">▲</span><span>評審甲</span></button>
+    <button class="quiz-opt k-blue anim" data-ok="1"><span class="shp">◆</span><span>評審乙</span></button>
+    <button class="quiz-opt k-yellow anim" data-ok="0"><span class="shp">●</span><span>評審丙</span></button>
+    <button class="quiz-opt k-green anim" data-ok="0"><span class="shp">■</span><span>B 班同學</span></button>
+  </div>
+  <p class="quiz-fb anim" data-ok="對，是評審乙試 B 班菜心那一句。" data-no="想想三位評審裡誰一聞到香味就忍不住出聲。"></p>
+  <template class="notes">
+    <p class="n-h">怎麼帶</p>
+    <p>全班舉手作答，再點選項揭曉。可以問：三位評審裡誰試菜時用廣東話？</p>
+  </template>
+</section>
+
+<!-- ══════════ 15 收尾（1 分） ══════════ -->
+<section class="slide s-end" data-timer="60">
+  <p class="end-next anim">下一節</p>
+  <h2 class="end-title anim">台左台右 · 走位</h2>
+  <div class="end-art anim">
+    <img class="art" src="assets/art/L2-p21.webp?v=2" alt="" loading="eager" decoding="async" data-art="L2-p21">
+  </div>
+  <template class="notes">
+    <p class="n-h">收課</p>
+    <p>安靜深呼吸一次收課。下一次上課是 1 月 8 日，我們學台左台右，認住自己在台上站在哪一邊。角色回去先把自己的台詞讀熟。</p>
+  </template>
+</section>
+
+</div>
+
+<div class="pageno" id="pageno">1 / 15</div>
+<div class="progress"><i id="progressBar"></i></div>
+
+<div class="overlay" id="timerOverlay" hidden>
+  <div class="timer-inner">
+    <div class="timer-clock" id="timerClock">00:00</div>
+    <div class="timer-btns">
+      <button class="pill" id="tStart" type="button">開始</button>
+      <button class="pill" id="tPause" type="button">暫停</button>
+      <button class="pill" id="tReset" type="button">重設</button>
+      <button class="pill" id="tPlus" type="button">+1 分</button>
+      <button class="pill" id="tClose" type="button">關閉</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="notesOverlay" hidden>
+  <div class="notes-inner">
+    <p class="notes-tag">老師提示</p>
+    <div class="notes-body" id="notesBody"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var deck = document.getElementById("deck");
+  var slides = Array.prototype.slice.call(deck.querySelectorAll(".slide"));
+  var total = slides.length;
+  var idx = 0;
+
+  var pageno = document.getElementById("pageno");
+  var progressBar = document.getElementById("progressBar");
+  var timerOv = document.getElementById("timerOverlay");
+  var timerClock = document.getElementById("timerClock");
+  var notesOv = document.getElementById("notesOverlay");
+  var notesBody = document.getElementById("notesBody");
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function fmt(s) { return pad(Math.floor(s / 60)) + ":" + pad(s % 60); }
+
+  var suppressHash = false;
+
+  function restartAnim(slide) {
+    var els = slide.querySelectorAll(".anim");
+    for (var i = 0; i < els.length; i++) els[i].style.animationDelay = (i * 95) + "ms";
+    slide.classList.remove("play");
+    void slide.offsetWidth;
+    slide.classList.add("play");
+  }
+
+  function resetQuiz(slide) {
+    if (!slide.classList.contains("s-quiz")) return;
+    slide.classList.remove("revealed");
+    var opts = slide.querySelectorAll(".quiz-opt");
+    for (var i = 0; i < opts.length; i++) opts[i].classList.remove("right", "picked", "wrong");
+    var fb = slide.querySelector(".quiz-fb");
+    if (fb) fb.textContent = "";
+    quizStop();
+    var bar = slide.querySelector(".quiz-qbar > i");
+    if (bar) bar.style.width = "100%";
+  }
+
+  function renderNotes() {
+    var tpl = slides[idx].querySelector("template.notes");
+    notesBody.innerHTML = tpl ? tpl.innerHTML : "";
+    notesBody.parentNode.scrollTop = 0;
+  }
+
+  function setHash(i) {
+    var h = "#" + (i + 1);
+    if (location.hash !== h) { suppressHash = true; location.hash = h; }
+  }
+
+  function show(i, fromHash) {
+    if (i < 0) i = 0;
+    if (i > total - 1) i = total - 1;
+    slides[idx].classList.remove("active", "play");
+    idx = i;
+    var cur = slides[idx];
+    cur.classList.add("active");
+    restartAnim(cur);
+    quizStop();
+    resetQuiz(cur);
+    pageno.textContent = (idx + 1) + " / " + total;
+    progressBar.style.transform = "scaleX(" + ((idx + 1) / total) + ")";
+    timerSet(parseInt(cur.getAttribute("data-timer"), 10) || 0);
+    if (!fromHash) setHash(idx);
+    if (!notesOv.hidden) renderNotes();
+  }
+
+  function next() { if (idx < total - 1) show(idx + 1); }
+  function prev() { if (idx > 0) show(idx - 1); }
+
+  var tRemain = 0, tTotal = 0, tTick = null;
+  function tStop() { if (tTick) { clearInterval(tTick); tTick = null; } }
+  function tPaint() {
+    timerClock.textContent = fmt(tRemain);
+    timerClock.classList.toggle("zero", tRemain <= 0);
+  }
+  function timerSet(sec) {
+    tStop();
+    tTotal = sec > 0 ? sec : 0;
+    tRemain = tTotal;
+    tPaint();
+  }
+  function tRun() {
+    if (tTick || tRemain <= 0) return;
+    tTick = setInterval(function () {
+      tRemain -= 1;
+      if (tRemain < 0) tRemain = 0;
+      tPaint();
+      if (tRemain <= 0) tStop();
+    }, 1000);
+  }
+
+  document.getElementById("tStart").addEventListener("click", tRun);
+  document.getElementById("tPause").addEventListener("click", tStop);
+  document.getElementById("tReset").addEventListener("click", function () { tStop(); tRemain = tTotal; tPaint(); });
+  document.getElementById("tPlus").addEventListener("click", function () { tRemain += 60; tTotal = Math.max(tTotal, tRemain); tPaint(); });
+  document.getElementById("tClose").addEventListener("click", function () { tStop(); timerOv.hidden = true; });
+
+  function toggleNotes(force) {
+    var open = typeof force === "boolean" ? force : notesOv.hidden;
+    if (open) renderNotes();
+    notesOv.hidden = !open;
+  }
+
+  function toggleFs() {
+    if (!document.fullscreenElement) {
+      if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  }
+
+  slides.forEach(function (slide) {
+    if (!slide.classList.contains("s-quiz")) return;
+    var opts = slide.querySelectorAll(".quiz-opt");
+    for (var i = 0; i < opts.length; i++) {
+      opts[i].addEventListener("click", function () {
+        if (slide.classList.contains("revealed")) return;
+        var ok = this.getAttribute("data-ok") === "1";
+        slide.classList.add("revealed");
+        if (!ok) this.classList.add("picked", "wrong");
+        var good = slide.querySelectorAll('.quiz-opt[data-ok="1"]');
+        for (var k = 0; k < good.length; k++) good[k].classList.add("right");
+        var fb = slide.querySelector(".quiz-fb");
+        if (fb) fb.textContent = ok ? (fb.getAttribute("data-ok") || "") : (fb.getAttribute("data-no") || "");
+      });
+    }
+  });
+
+  var qTick = null;
+  function quizStop() { if (qTick) { clearInterval(qTick); qTick = null; } }
+  function quizCountdown() {
+    var bar = slides[idx].querySelector(".quiz-qbar > i");
+    if (!bar) return;
+    quizStop();
+    var left = 20000;
+    bar.style.width = "100%";
+    qTick = setInterval(function () {
+      left -= 100;
+      if (left < 0) left = 0;
+      bar.style.width = (left / 200) + "%";
+      if (left === 0) quizStop();
+    }, 100);
+  }
+
+  document.addEventListener("click", function (e) {
+    if (e.target.closest(".overlay")) return;
+    if (e.target.closest("button")) return;
+    if (e.target.closest("a")) return;
+    if (e.clientX < window.innerWidth / 2) prev(); else next();
+  });
+
+  var numBuf = "", numTimer = null;
+  document.addEventListener("keydown", function (e) {
+    var k = e.key;
+    if (k === "Escape") {
+      if (!timerOv.hidden) { tStop(); timerOv.hidden = true; return; }
+      if (!notesOv.hidden) { notesOv.hidden = true; return; }
+      return;
+    }
+    if (k === "ArrowRight" || k === "ArrowDown" || k === " " || k === "PageDown") { e.preventDefault(); next(); return; }
+    if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp") { e.preventDefault(); prev(); return; }
+    if (k === "Home") { e.preventDefault(); show(0); return; }
+    if (k === "End") { e.preventDefault(); show(total - 1); return; }
+    if (k === "f" || k === "F") { e.preventDefault(); toggleFs(); return; }
+    if (k === "t" || k === "T") { e.preventDefault(); timerOv.hidden = !timerOv.hidden; return; }
+    if (k === "n" || k === "N") { e.preventDefault(); toggleNotes(); return; }
+    if (k === "s" || k === "S") { e.preventDefault(); quizCountdown(); return; }
+    if (k === "Enter") {
+      if (numBuf) { show(parseInt(numBuf, 10) - 1); numBuf = ""; if (numTimer) clearTimeout(numTimer); }
+      return;
+    }
+    if (k >= "1" && k <= "9") {
+      numBuf = (numBuf + k).slice(-2);
+      if (numTimer) clearTimeout(numTimer);
+      numTimer = setTimeout(function () { numBuf = ""; }, 1600);
+    }
+  });
+
+  window.addEventListener("hashchange", function () {
+    if (suppressHash) { suppressHash = false; return; }
+    var n = parseInt(location.hash.slice(1), 10);
+    if (n >= 1 && n <= total) show(n - 1, true);
+  });
+
+  var start = parseInt(location.hash.slice(1), 10);
+  if (!(start >= 1 && start <= total)) start = 1;
+  idx = 0;
+  show(start - 1, true);
+})();
+</script>
+</body>
+</html>
